@@ -2,7 +2,7 @@ import {
   WizBadge, WizButton, WizDivider, WizKeyValueRow, WizTab, WizTooltip,
   PlusIcon, ListViewIcon, GridViewIcon,
   type WizButtonVariant, type WizBadgeColor, type WizBadgeType, type WizTabVariant,
-} from "@wizcommerce/ui";
+} from "@wizdesign/ui";
 import { Row } from "../layout";
 
 const BTN: WizButtonVariant[] = ["black", "black-outlined", "error-outlined", "white-outlined", "text", "wizpilot", "wizpilot-ask", "wizpilot-summarize"];

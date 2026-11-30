@@ -2,7 +2,7 @@ import { useState } from "react";
 import {
   WizCategoryPill, WizFilterDropdown, WizFilterTabItem, WizModeSwitch, WizRadio, WizSizePill, WizStepperDot,
   WizSwitch, WizTreeNode, WizUsageMeter, WizVariantSwatch,
-} from "@wizcommerce/ui";
+} from "@wizdesign/ui";
 import { Row } from "../layout";
 
 export function UsageMeterDemo() {

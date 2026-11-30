@@ -1,4 +1,4 @@
-// Styles: import "@wizcommerce/ui/styles.css" once in your app.
+// Styles: import "@wizdesign/ui/styles.css" once in your app.
 
 // Atoms, in the order of the Figma inventory
 export * from "./WizAvatar";

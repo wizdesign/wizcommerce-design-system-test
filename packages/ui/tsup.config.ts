@@ -18,7 +18,7 @@ export default defineConfig({
   async onSuccess() {
     // dist/styles.css = fonts + tokens + text-style classes (global) + component modules
     const read = (p: string) => readFileSync(p, "utf8");
-    const tokensDir = require.resolve("@wizcommerce/tokens/tokens.css").replace(/tokens\.css$/, "");
+    const tokensDir = require.resolve("@wizdesign/tokens/tokens.css").replace(/tokens\.css$/, "");
     const modules = existsSync("dist/index.css") ? read("dist/index.css") : "";
     const out = [
       read("src/styles/fonts.css"),

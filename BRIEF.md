@@ -1,4 +1,4 @@
-# Brief: build `@wizcommerce/ui` from the WizCommerce Figma atoms + a sample React app
+# Brief: build `@wizdesign/ui` from the WizCommerce Figma atoms + a sample React app
 
 **Owner:** Toshib (designer, owns the WizCommerce Design System)
 **Date:** 23 Nov, 2026
@@ -88,16 +88,16 @@ Skip `Scrollbar` (marked "Need Review").
   BRIEF.md
   design-data/              tokens.snapshot.json, components/*.json + *.png (from Figma)
   packages/
-    tokens/                 @wizcommerce/tokens
+    tokens/                 @wizdesign/tokens
       build.mjs             tokens.snapshot.json → dist/tokens.css (CSS vars, light theme + responsive breakpoints)
                             + dist/tokens.ts (typed names) + dist/typography.css (text-style classes)
-    ui/                     @wizcommerce/ui
+    ui/                     @wizdesign/ui
       src/<Component>/      Component.tsx + Component.module.css + index.ts
       src/icons/            SVG icons as React components (only the ones atoms use)
       src/index.ts          named exports for every atom
       tsup.config.ts        ESM + CJS + .d.ts, CSS bundled to dist/styles.css
   apps/
-    playground/             Vite + React + TS sample app — imports ONLY from @wizcommerce/ui
+    playground/             Vite + React + TS sample app — imports ONLY from @wizdesign/ui
   scripts/
     extract-figma.md        the exact figma_execute snippets you used (so it can be re-run)
     check-tokens.mjs        fails if any CSS in packages/ui uses a raw colour or a non-existent var
@@ -118,8 +118,8 @@ Skip `Scrollbar` (marked "Need Review").
   - Typed props that mirror the Figma properties.
   - Native elements (`button`, `input type="checkbox"`, etc.) with correct ARIA.
   - Spread `...rest` onto the root element.
-  - Every atom is named-exported from `@wizcommerce/ui`.
-- **The package must work like a real install:** `pnpm --filter @wizcommerce/ui build`, then `npm pack`. The playground must also work when that tarball is installed into a fresh throwaway Vite app (`/tmp/wc-install-test`).
+  - Every atom is named-exported from `@wizdesign/ui`.
+- **The package must work like a real install:** `pnpm --filter @wizdesign/ui build`, then `npm pack`. The playground must also work when that tarball is installed into a fresh throwaway Vite app (`/tmp/wc-install-test`).
 
 ---
 
@@ -151,7 +151,7 @@ Build the remaining atoms from the inventory, in the table's order. Add each one
 
 - [ ] `pnpm install && pnpm build` succeeds with zero TypeScript errors.
 - [ ] `node scripts/check-tokens.mjs` passes: no raw colours or px colours in `packages/ui`, and every `var(--wc-…)` used exists in `tokens.css`.
-- [ ] Playground runs (`pnpm --filter playground dev`) and imports nothing but `@wizcommerce/ui` (and React).
+- [ ] Playground runs (`pnpm --filter playground dev`) and imports nothing but `@wizdesign/ui` (and React).
 - [ ] The tarball install test in `/tmp/wc-install-test` renders a WizButton.
 - [ ] Playwright screenshots at 1440px and 390px wide (`deviceScaleFactor: 2`), saved to `apps/playground/screenshots/`. Compare each atom against its Figma PNG and list any visible mismatch.
 - [ ] axe check on the playground: no serious or critical violations. Keyboard Tab order works and focus rings are visible.

@@ -1,7 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import {
   WizBadge, WizButton, WizDivider, WizKeyValueRow, WizTab, WizTooltip, InfoCircleIcon,
-} from "@wizcommerce/ui";
+} from "@wizdesign/ui";
 
 const TABS = [
   { id: "summary", label: "Summary" },

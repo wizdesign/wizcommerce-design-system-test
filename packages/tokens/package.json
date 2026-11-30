@@ -1,6 +1,9 @@
 {
-  "name": "@wizcommerce/tokens",
+  "name": "@wizdesign/tokens",
   "version": "0.1.0",
+  "description": "Design tokens for the Wiz Design System.",
+  "license": "MIT",
+  "keywords": ["design-tokens", "css-variables", "figma"],
   "type": "module",
   "files": ["dist"],
   "main": "./dist/tokens.js",
@@ -10,5 +13,8 @@
     "./tokens.css": "./dist/tokens.css",
     "./typography.css": "./dist/typography.css"
   },
-  "scripts": { "build": "node build.mjs" }
+  "scripts": {
+    "build": "node build.mjs",
+    "prepublishOnly": "node build.mjs"
+  }
 }
