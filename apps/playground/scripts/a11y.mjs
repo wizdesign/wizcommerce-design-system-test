@@ -1,8 +1,9 @@
 // axe (serious/critical = fail) on both pages and themes + keyboard Tab-order / focus-ring check.
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
+import { fileURLToPath } from "node:url";
 const base = process.env.URL ?? "http://127.0.0.1:5173/";
-const out = new URL("../screenshots/", import.meta.url).pathname;
+const out = fileURLToPath(new URL("../screenshots/", import.meta.url));
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
 const page = await ctx.newPage();

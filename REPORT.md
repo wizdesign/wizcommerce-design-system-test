@@ -1,15 +1,15 @@
 # @wizcommerce/ui smoke test: report
 
-**Date:** 23 Nov 2026 · **Status:** Phase A and Phase B are done. All 27 atoms are built.
+**Date:** 23 Nov 2026 · **Verified:** 30 Nov 2026 · **Status:** Phase A and Phase B are done. All 27 atoms are built.
 
-**Open the playground:** it's already running at <http://127.0.0.1:5173> (Order summary), and the Atoms page is at <http://127.0.0.1:5173/#/atoms>.
-If it has stopped, start it again with:
+**Open the playground:** currently running at <http://127.0.0.1:5173> (Order summary), and the Atoms page is at <http://127.0.0.1:5173/#/atoms>.
+If it has stopped, from this repo root run:
 
 ```bash
-cd ~/Downloads/wizcommerce-ui && ~/.local/bin/pnpm dev
+pnpm install && pnpm dev
 ```
 
-(pnpm was installed with corepack into `~/.local/bin`, because there was no Homebrew and no global write access.)
+(pnpm 12.23.0 is installed globally via npm. On 30 Nov the check/screenshot scripts were updated to use `fileURLToPath`, so they work when the repo path contains spaces.)
 
 ## Screenshots
 
@@ -36,25 +36,26 @@ All screenshots are Playwright captures at `deviceScaleFactor: 2`.
   - Output is ESM + CJS + `.d.ts` + a single `dist/styles.css`.
   - 16 icons were rebuilt from the Figma vectors and are exported too.
   - Order follows the inventory: WizAvatar, WizBadge, WizActionChip, WizButton, WizCheckbox, WizWeekDay, WizCalendarDay, WizDivider, WizGraphLines, WizImage, WizInput, WizKeyValueRow, WizProgressBar, WizStatusIcon, WizUsageMeter, WizRadio, WizCategoryPill, WizFilterDropdown, WizFilterTabItem, WizTreeNode, WizSizePill, WizStepperDot, WizSwitch, WizModeSwitch, WizTab, WizTooltip, WizVariantSwatch.
-- **Component APIs follow the "04 Properties & code" snippets.** All 40 snippet usages were checked automatically (`python3 scripts/check-snippets.py`). Every prop they use exists on the component (168/168).
+- **Component APIs follow the "04 Properties & code" snippets.** All 41 snippet usages were checked automatically (`python3 scripts/check-snippets.py`). Every prop they use exists on the component (170/170 props, 27 component types).
 - **`design-data/components/`** has `<Name>.json` for all 27 sets. Each file holds the property definitions, the default variant tree, per-variant diffs (with bound variable names) and the doc snippets. A `<Name>.png` of each set sits next to it.
 - **Playground** (Vite) imports only `@wizcommerce/ui` and React. It has two pages:
   - The Order summary card, built from WizTab, WizKeyValueRow ×4, WizDivider, WizBadge, WizButton black + text, WizTooltip on an info icon, and a light/dark toggle.
-  - The Atoms page, with every atom's variants next to its Figma PNG.
+  - The Atoms page, with each atom and a representative set of variants next to its Figma PNG (not an exhaustive matrix of all Figma variants).
 
 ## Acceptance checks
 
 | Check | Result |
 |---|---|
-| `pnpm install && pnpm build` | ✅ 0 TypeScript errors (tokens → ui (tsup + `tsc --noEmit`) → playground (`tsc` + vite)) |
-| `node scripts/check-tokens.mjs` | ✅ 29 CSS files: no raw colours, every `var(--wc-…)` exists, no `:hover` outside `@media (hover: hover)` (I fed it a bad file to confirm it fails) |
+| `pnpm install && pnpm build` | ✅ Re-run 30 Nov 2026: 0 TypeScript errors (tokens → ui (tsup + `tsc --noEmit`) → playground (`tsc` + vite)) |
+| `node scripts/check-tokens.mjs` | ✅ Re-run 30 Nov 2026: 29 CSS files, 278 tokens defined; no raw colours, unknown `var(--wc-…)` or `:hover` outside `@media (hover: hover)`. Path handling fixed for workspaces with spaces. |
+| `python3 scripts/check-snippets.py` | ✅ Re-run 30 Nov 2026: 41 snippet usages, 170 props matched, 27 component types found. Fixed the `Graph Lines` → `WizGraphLines` name mismatch and string-literal false positives. |
 | Playground imports only `@wizcommerce/ui` + React | ✅ |
-| Tarball install (`npm pack` → `/tmp/wc-install-test`, fresh Vite app) | ✅ WizButton renders with the `background/bold` fill |
-| Screenshots 1440 + 390, DPR 2 | ✅ No horizontal scroll at 390px |
-| axe, **light** theme | ✅ Order summary: 0 violations. ⚠️ Atoms page: 1 serious, WizModeSwitch white label on `success/main` = 3.05:1 (a token pair, see Figma issues) |
-| axe, **dark** theme | ❌ Contrast fails on Badge, Avatar and UsageMeter. All come from token pairs (see Figma issues). Not changed. |
-| Keyboard Tab order + visible focus | ✅ Order summary: page tabs → theme → order tabs (arrow keys inside) → panel → tax info → Save draft → Place order. Every stop shows a ring. |
-| Hover only under `@media (hover: hover)` | ✅ Enforced by `check-tokens.mjs`. On an emulated touch phone `(hover: hover)` is false. |
+| Tarball install (`npm pack` → fresh Vite app) | ✅ Re-run 30 Nov 2026: tarball installed into a throwaway Vite app, `npm run build` passes, WizButton renders with the `background/bold` fill; screenshot refreshed. |
+| Screenshots 1440 + 390, DPR 2 | ✅ Re-captured 30 Nov 2026: 9 page shots and 27 per-atom shots present. |
+| axe, **light** theme | ✅ Order summary: 0 serious/critical. ⚠️ Atoms page: 1 serious, WizModeSwitch white label on `success/main` = 3.05:1 (a token pair, see Figma issues) |
+| axe, **dark** theme | ❌ 1 serious on Order summary (2.38:1) and 1 serious on Atoms page (Avatar 1.28–2.47:1). All from token pairs; not changed. |
+| Keyboard Tab order + visible focus | ✅ Re-run 30 Nov 2026: page tabs → Light → Dark → order tabs (arrow keys inside) → panel → tax info → Save draft → Place order. Every stop shows a ring. |
+| Hover only under `@media (hover: hover)` | ✅ CSS enforced by `check-tokens.mjs`. ⚠️ `WizFilterDropdown` also uses `onMouseEnter` for option highlight; the checker only inspects CSS. |
 
 ## Mismatches vs Figma (React vs PNG)
 
@@ -117,7 +118,7 @@ Most atoms match their Figma sheet closely. These are the visible differences or
 
 ## Useful scripts
 
-- `scripts/check-tokens.mjs`: token, colour and hover lint.
-- `scripts/check-snippets.py`: checks snippet props against the component types.
+- `scripts/check-tokens.mjs`: token, colour and hover lint. Run from the repo root with `node scripts/check-tokens.mjs` (after a build).
+- `scripts/check-snippets.py`: checks snippet props against the generated component types. Run with `python3 scripts/check-snippets.py` (after a build).
 - `scripts/extract-figma.md`: the exact Figma code used, so the extraction can be re-run.
-- `apps/playground/scripts/shots.mjs`, `a11y.mjs`, `atom-shot.mjs`: screenshots, axe and keyboard checks. Run them while the dev server is up.
+- `apps/playground/scripts/shots.mjs`, `a11y.mjs`, `atom-shot.mjs`: screenshots, axe and keyboard checks. Run them while the dev server is up, e.g. `pnpm --filter playground exec node scripts/shots.mjs`.

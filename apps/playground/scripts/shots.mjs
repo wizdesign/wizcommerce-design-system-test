@@ -1,7 +1,8 @@
 // Playwright screenshots of the playground: 1440 + 390 wide, DPR 2, light + dark, summary + atoms.
 import { chromium } from "playwright";
+import { fileURLToPath } from "node:url";
 const base = process.env.URL ?? "http://127.0.0.1:5173/";
-const out = new URL("../screenshots/", import.meta.url).pathname;
+const out = fileURLToPath(new URL("../screenshots/", import.meta.url));
 const browser = await chromium.launch();
 const shots = [];
 for (const width of [1440, 390]) {

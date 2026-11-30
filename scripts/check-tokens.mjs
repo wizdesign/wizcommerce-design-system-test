@@ -2,8 +2,9 @@
 // or a :hover rule outside @media (hover: hover).
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const tokensCss = readFileSync(join(root, "packages/tokens/dist/tokens.css"), "utf8");
 const defined = new Set([...tokensCss.matchAll(/(--wc-[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
 
