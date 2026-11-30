@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { WizTab } from "@wizcommerce/ui";
+import { WizTab } from "@wizdesign/ui";
 import { OrderSummary } from "./OrderSummary";
 import { Atoms } from "./Atoms";
 

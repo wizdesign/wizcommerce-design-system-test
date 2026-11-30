@@ -71,7 +71,7 @@ for (const [name, v] of Object.entries(T.effectStyles || {})) {
   blocks[":root"].push(`  ${cssVar(name)}: ${v};`);
 }
 
-let css = `/* @wizcommerce/tokens — generated from design-data/tokens.snapshot.json. Do not edit. */\n`;
+let css = `/* @wizdesign/tokens — generated from design-data/tokens.snapshot.json. Do not edit. */\n`;
 css += `:root {\n${blocks[":root"].join("\n")}\n}\n\n`;
 css += `@media (max-width: 1024px) {\n  :root {\n${blocks["@media (max-width: 1024px)"].map((l) => "  " + l).join("\n")}\n  }\n}\n\n`;
 css += `@media (max-width: 600px) {\n  :root {\n${blocks["@media (max-width: 600px)"].map((l) => "  " + l).join("\n")}\n  }\n}\n`;
@@ -91,7 +91,7 @@ const add = (name, family, figmaStyle, sizeKey, trackingKey) => {
   styles.push({ name, cls });
   return `.${cls} {\n  font-family: var(${cssVar(fam[family])});\n  font-weight: var(${cssVar("typography/weight/" + wt[figmaStyle])});\n  font-size: var(${cssVar("typography/size/" + sizeKey)});\n  line-height: var(${cssVar("typography/leading/" + sizeKey)});\n  letter-spacing: var(${cssVar("typography/tracking/" + (trackingKey ?? sizeKey))});\n}\n`;
 };
-let typo = `/* @wizcommerce/tokens — text styles. Generated. */\n`;
+let typo = `/* @wizdesign/tokens — text styles. Generated. */\n`;
 for (const [name, spec] of Object.entries(T.textStyles)) {
   if (name.startsWith("_")) continue;
   if (name.startsWith("Display/")) { typo += add(name, spec[0], spec[1], spec[2]); continue; }

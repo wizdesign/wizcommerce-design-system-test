@@ -2,7 +2,7 @@ import { useState } from "react";
 import {
   WizActionChip, WizAvatar, WizCalendarDay, WizCheckbox, WizWeekDay,
   type WizActionChipAction, type WizAvatarColor,
-} from "@wizcommerce/ui";
+} from "@wizdesign/ui";
 import { Row } from "../layout";
 
 const SIZES = ["md", "xs", "sm", "lg"] as const;

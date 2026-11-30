@@ -1,7 +1,9 @@
 {
-  "name": "@wizcommerce/ui",
+  "name": "@wizdesign/ui",
   "version": "0.1.0",
-  "description": "WizCommerce Design System atoms for React (built from Figma).",
+  "description": "Wiz Design System atoms for React (built from Figma).",
+  "license": "MIT",
+  "keywords": ["design-system", "react", "components", "figma"],
   "type": "module",
   "files": ["dist"],
   "sideEffects": ["**/*.css"],
@@ -17,14 +19,15 @@
   },
   "scripts": {
     "build": "tsup && tsc --noEmit -p tsconfig.json",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepublishOnly": "pnpm -w run check"
   },
   "peerDependencies": {
     "react": ">=18",
     "react-dom": ">=18"
   },
   "devDependencies": {
-    "@wizcommerce/tokens": "workspace:*",
+    "@wizdesign/tokens": "workspace:*",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "react": "^18.3.1",

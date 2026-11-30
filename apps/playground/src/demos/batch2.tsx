@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import {
   WizGraphLines, WizImage, WizInput, WizProgressBar, WizStatusIcon, SearchIcon, EyeIcon,
   type WizImageType,
-} from "@wizcommerce/ui";
+} from "@wizdesign/ui";
 import { Row } from "../layout";
 
 const SAMPLE = "./samples/lighting-1.jpg";
