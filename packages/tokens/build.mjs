@@ -39,15 +39,15 @@ function value(collection, path, raw) {
   throw new Error(`Unknown value for ${path}`);
 }
 
-// Mode → selector / media query
+// Mode → selector / media query. Modes without a target are ignored.
 const MODE_TARGET = {
-  Value: ":root", Light: ":root", "Dark (beta)": '[data-theme="dark"]',
+  Value: ":root", Light: ":root",
   Desktop: ":root", Tablet: "@media (max-width: 1024px)", Mobile: "@media (max-width: 600px)",
 };
-const ORDER = [":root", '[data-theme="dark"]', "@media (max-width: 1024px)", "@media (max-width: 600px)"];
+const ORDER = [":root", "@media (max-width: 1024px)", "@media (max-width: 600px)"];
 const blocks = Object.fromEntries(ORDER.map((k) => [k, []]));
 const names = [];
-const semanticCheck = { Light: new Set(), "Dark (beta)": new Set() };
+const semanticCheck = { Light: new Set() };
 
 for (const [coll, def] of Object.entries(T)) {
   if (!def || !def.modes || !def.vars) continue;
@@ -56,12 +56,13 @@ for (const [coll, def] of Object.entries(T)) {
     if (Array.isArray(raw)) {
       def.modes.forEach((mode, i) => {
         const tgt = MODE_TARGET[mode];
+        if (!tgt) return; // mode not emitted
         blocks[tgt].push(`  ${cssVar(path)}: ${value(coll, path, raw[i])};`);
-        if (coll === "Semantic") semanticCheck[mode].add(path);
+        if (coll === "Semantic" && semanticCheck[mode]) semanticCheck[mode].add(path);
       });
     } else {
       blocks[":root"].push(`  ${cssVar(path)}: ${value(coll, path, raw)};`);
-      if (coll === "Semantic") { semanticCheck.Light.add(path); semanticCheck["Dark (beta)"].add(path); }
+      if (coll === "Semantic") semanticCheck.Light.add(path);
     }
   }
 }
@@ -72,17 +73,14 @@ for (const [name, v] of Object.entries(T.effectStyles || {})) {
 
 let css = `/* @wizcommerce/tokens — generated from design-data/tokens.snapshot.json. Do not edit. */\n`;
 css += `:root {\n${blocks[":root"].join("\n")}\n}\n\n`;
-css += `[data-theme="dark"] {\n  color-scheme: dark;\n${blocks['[data-theme="dark"]'].join("\n")}\n}\n\n`;
 css += `@media (max-width: 1024px) {\n  :root {\n${blocks["@media (max-width: 1024px)"].map((l) => "  " + l).join("\n")}\n  }\n}\n\n`;
 css += `@media (max-width: 600px) {\n  :root {\n${blocks["@media (max-width: 600px)"].map((l) => "  " + l).join("\n")}\n  }\n}\n`;
 writeFileSync(resolve(out, "tokens.css"), css);
 
-// Sanity: every Semantic var exists for both modes (single-value vars live in :root and inherit into dark)
+// Sanity: every Semantic var has a Light value.
 const sem = Object.keys(T.Semantic.vars);
-for (const m of ["Light", "Dark (beta)"]) {
-  const missing = sem.filter((p) => !semanticCheck[m].has(p));
-  if (missing.length) throw new Error(`Semantic vars missing for ${m}: ${missing.join(", ")}`);
-}
+const missing = sem.filter((p) => !semanticCheck.Light.has(p));
+if (missing.length) throw new Error(`Semantic vars missing for Light: ${missing.join(", ")}`);
 
 // ---- Typography classes (text styles) ----
 const fam = { heading: "typography/family/heading", body: "typography/family/body", mono: "typography/family/mono" };

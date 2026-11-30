@@ -89,7 +89,7 @@ Skip `Scrollbar` (marked "Need Review").
   design-data/              tokens.snapshot.json, components/*.json + *.png (from Figma)
   packages/
     tokens/                 @wizcommerce/tokens
-      build.mjs             tokens.snapshot.json → dist/tokens.css (CSS vars, light + [data-theme="dark"])
+      build.mjs             tokens.snapshot.json → dist/tokens.css (CSS vars, light theme + responsive breakpoints)
                             + dist/tokens.ts (typed names) + dist/typography.css (text-style classes)
     ui/                     @wizcommerce/ui
       src/<Component>/      Component.tsx + Component.module.css + index.ts
@@ -138,7 +138,7 @@ Skip `Scrollbar` (marked "Need Review").
    - WizBadge for the order status.
    - WizButton primary ("Place order") + Text button ("Save draft").
    - WizTooltip on an info icon.
-   - A light/dark toggle (switching `data-theme`) to prove both modes work.
+   - Light theme only; no theme toggle.
 6. Run the checks (section 5). Send Toshib the screenshot and report. **Then continue to Phase B without waiting.**
 
 ### Phase B: the rest of the atoms

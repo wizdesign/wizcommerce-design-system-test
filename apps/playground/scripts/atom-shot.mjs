@@ -7,7 +7,7 @@ const out = fileURLToPath(new URL("../screenshots/atoms/", import.meta.url));
 mkdirSync(out, { recursive: true });
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
-await p.goto(base + "?theme=" + (process.env.THEME ?? "light") + "#/atoms", { waitUntil: "networkidle" });
+await p.goto(base + "#/atoms", { waitUntil: "networkidle" });
 await p.evaluate(() => document.fonts.ready);
 for (const name of process.argv.slice(2)) {
   const pane = p.locator(`#${name} .pane`).first();

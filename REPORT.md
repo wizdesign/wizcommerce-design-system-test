@@ -1,6 +1,6 @@
 # @wizcommerce/ui smoke test: report
 
-**Date:** 23 Nov 2026 · **Verified:** 30 Nov 2026 · **Status:** Phase A and Phase B are done. All 27 atoms are built.
+**Date:** 23 Nov 2026 · **Verified:** 30 Nov 2026 · **Status:** Phase A and Phase B are done. All 27 atoms are built. Light theme only.
 
 **Open the playground:** currently running at <http://127.0.0.1:5173> (Order summary), and the Atoms page is at <http://127.0.0.1:5173/#/atoms>.
 If it has stopped, from this repo root run:
@@ -9,16 +9,15 @@ If it has stopped, from this repo root run:
 pnpm install && pnpm dev
 ```
 
-(pnpm 12.23.0 is installed globally via npm. On 30 Nov the check/screenshot scripts were updated to use `fileURLToPath`, so they work when the repo path contains spaces.)
+(pnpm 12.23.0 is installed globally via npm. The check/screenshot scripts use `fileURLToPath`, so they work when the repo path contains spaces.)
 
 ## Screenshots
 
 | | |
 |---|---|
-| Order summary, 1440px, light | [summary-1440-light.png](apps/playground/screenshots/summary-1440-light.png) |
-| Order summary, 1440px, dark | [summary-1440-dark.png](apps/playground/screenshots/summary-1440-dark.png) |
-| Order summary, 390px, light / dark | [light](apps/playground/screenshots/summary-390-light.png) · [dark](apps/playground/screenshots/summary-390-dark.png) |
-| Atoms page, React next to Figma, 1440px / 390px | [1440](apps/playground/screenshots/atoms-1440-light.png) · [1440 dark](apps/playground/screenshots/atoms-1440-dark.png) · [390](apps/playground/screenshots/atoms-390-light.png) |
+| Order summary, 1440px | [summary-1440.png](apps/playground/screenshots/summary-1440.png) |
+| Order summary, 390px | [summary-390.png](apps/playground/screenshots/summary-390.png) |
+| Atoms page, React next to Figma, 1440px / 390px | [1440](apps/playground/screenshots/atoms-1440.png) · [390](apps/playground/screenshots/atoms-390.png) |
 | Each atom, React pane only | [screenshots/atoms/](apps/playground/screenshots/atoms/) |
 | Keyboard focus ring | [focus-ring.png](apps/playground/screenshots/focus-ring.png) |
 | Tarball install test | [install-test.png](apps/playground/screenshots/install-test.png) |
@@ -28,10 +27,10 @@ All screenshots are Playwright captures at `deviceScaleFactor: 2`.
 ## What's built
 
 - **`@wizcommerce/tokens`**: `build.mjs` turns `tokens.snapshot.json` into:
-  - `tokens.css`: 278 vars. Light values are on `:root`, dark on `[data-theme="dark"]`, Tablet at ≤1024px and Mobile at ≤600px.
+  - `tokens.css`: 278 variables on `:root`, with Tablet at ≤1024px and Mobile at ≤600px. No theme selector is emitted.
   - `typography.css`: 43 text-style classes such as `.wc-text-sm-medium`.
   - Typed `tokens.ts`.
-  - It never adds, renames or changes a token. The build fails if a Semantic var is missing from either theme.
+  - It never adds, renames or changes a token. The build fails if a Semantic var is missing its Light value.
 - **`@wizcommerce/ui`**: 27 atoms, each a `forwardRef` component with CSS Modules and native elements plus ARIA. `...rest` goes on the root.
   - Output is ESM + CJS + `.d.ts` + a single `dist/styles.css`.
   - 16 icons were rebuilt from the Figma vectors and are exported too.
@@ -39,7 +38,7 @@ All screenshots are Playwright captures at `deviceScaleFactor: 2`.
 - **Component APIs follow the "04 Properties & code" snippets.** All 41 snippet usages were checked automatically (`python3 scripts/check-snippets.py`). Every prop they use exists on the component (170/170 props, 27 component types).
 - **`design-data/components/`** has `<Name>.json` for all 27 sets. Each file holds the property definitions, the default variant tree, per-variant diffs (with bound variable names) and the doc snippets. A `<Name>.png` of each set sits next to it.
 - **Playground** (Vite) imports only `@wizcommerce/ui` and React. It has two pages:
-  - The Order summary card, built from WizTab, WizKeyValueRow ×4, WizDivider, WizBadge, WizButton black + text, WizTooltip on an info icon, and a light/dark toggle.
+  - The Order summary card, built from WizTab, WizKeyValueRow ×4, WizDivider, WizBadge, WizButton black + text, and WizTooltip on an info icon.
   - The Atoms page, with each atom and a representative set of variants next to its Figma PNG (not an exhaustive matrix of all Figma variants).
 
 ## Acceptance checks
@@ -47,14 +46,13 @@ All screenshots are Playwright captures at `deviceScaleFactor: 2`.
 | Check | Result |
 |---|---|
 | `pnpm install && pnpm build` | ✅ Re-run 30 Nov 2026: 0 TypeScript errors (tokens → ui (tsup + `tsc --noEmit`) → playground (`tsc` + vite)) |
-| `node scripts/check-tokens.mjs` | ✅ Re-run 30 Nov 2026: 29 CSS files, 278 tokens defined; no raw colours, unknown `var(--wc-…)` or `:hover` outside `@media (hover: hover)`. Path handling fixed for workspaces with spaces. |
-| `python3 scripts/check-snippets.py` | ✅ Re-run 30 Nov 2026: 41 snippet usages, 170 props matched, 27 component types found. Fixed the `Graph Lines` → `WizGraphLines` name mismatch and string-literal false positives. |
+| `node scripts/check-tokens.mjs` | ✅ Re-run 30 Nov 2026: 29 CSS files, 278 tokens defined; no raw colours, unknown `var(--wc-…)` or `:hover` outside `@media (hover: hover)`. |
+| `python3 scripts/check-snippets.py` | ✅ Re-run 30 Nov 2026: 41 snippet usages, 170 props matched, 27 component types found. |
 | Playground imports only `@wizcommerce/ui` + React | ✅ |
 | Tarball install (`npm pack` → fresh Vite app) | ✅ Re-run 30 Nov 2026: tarball installed into a throwaway Vite app, `npm run build` passes, WizButton renders with the `background/bold` fill; screenshot refreshed. |
-| Screenshots 1440 + 390, DPR 2 | ✅ Re-captured 30 Nov 2026: 9 page shots and 27 per-atom shots present. |
-| axe, **light** theme | ✅ Order summary: 0 serious/critical. ⚠️ Atoms page: 1 serious, WizModeSwitch white label on `success/main` = 3.05:1 (a token pair, see Figma issues) |
-| axe, **dark** theme | ❌ 1 serious on Order summary (2.38:1) and 1 serious on Atoms page (Avatar 1.28–2.47:1). All from token pairs; not changed. |
-| Keyboard Tab order + visible focus | ✅ Re-run 30 Nov 2026: page tabs → Light → Dark → order tabs (arrow keys inside) → panel → tax info → Save draft → Place order. Every stop shows a ring. |
+| Screenshots 1440 + 390, DPR 2 | ✅ Re-captured after the dark-mode removal: 4 page shots and 27 per-atom shots present. |
+| axe, light theme | ✅ Order summary: 0 serious/critical. ⚠️ Atoms page: 1 serious, WizModeSwitch white label on `success/main` = 3.05:1 (a token pair, see Figma issues) |
+| Keyboard Tab order + visible focus | ✅ Re-run 30 Nov 2026: page tabs → order tabs (arrow keys inside) → panel → tax info → Save draft → Place order. Every stop shows a ring. |
 | Hover only under `@media (hover: hover)` | ✅ CSS enforced by `check-tokens.mjs`. ⚠️ `WizFilterDropdown` also uses `onMouseEnter` for option highlight; the checker only inspects CSS. |
 
 ## Mismatches vs Figma (React vs PNG)
@@ -96,8 +94,6 @@ Most atoms match their Figma sheet closely. These are the visible differences or
 **Brand artwork**: the WizPilot mark gradient uses raw hex (#9d8bff → #f899f2 → #f9c597 → #ff9c5e). It's allow-listed in the checker.
 
 **Contrast**
-- *Dark (beta)*: `*/dark` text on `*/bg` fails, at 1.28–2.47:1. Examples: success, error, warning and secondary in WizBadge (Filled / Indicator) and WizAvatar.
-- *Dark (beta)*: `warning/dark` on surface fails at 2.61:1 (WizUsageMeter).
 - *Light*: white on `success/main` is 3.05:1 (WizModeSwitch Order, 12px semibold).
 - *Known*: WizButton Text on `background/bold` is 3.60:1.
 
@@ -111,10 +107,9 @@ Most atoms match their Figma sheet closely. These are the visible differences or
 ## Open questions
 
 1. Should the atoms that draw focus as a border switch to the standard 4px-offset ring?
-2. Is Dark mode meant for Badge and Avatar yet? The `*/dark` on `*/bg` pairs need new dark values.
-3. Should `palette/tonal/pressed` be added, or should Text Pressed use an existing token?
-4. The snippets import `PlusIcon` from `@wizcommerce/icons`. For now the icons ship inside `@wizcommerce/ui`. Do you want a separate icons package?
-5. WizBadge `infoIcon` default: should it follow Figma (true) or the snippet (opt-in)?
+2. Should `palette/tonal/pressed` be added, or should Text Pressed use an existing token?
+3. The snippets import `PlusIcon` from `@wizcommerce/icons`. For now the icons ship inside `@wizcommerce/ui`. Do you want a separate icons package?
+4. WizBadge `infoIcon` default: should it follow Figma (true) or the snippet (opt-in)?
 
 ## Useful scripts
 

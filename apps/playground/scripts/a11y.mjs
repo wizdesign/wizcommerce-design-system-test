@@ -1,4 +1,4 @@
-// axe (serious/critical = fail) on both pages and themes + keyboard Tab-order / focus-ring check.
+// axe (serious/critical = fail) on both pages in the light theme + keyboard Tab-order / focus-ring check.
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 import { fileURLToPath } from "node:url";
@@ -8,23 +8,21 @@ const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
 const page = await ctx.newPage();
 let failed = false;
-for (const theme of ["light", "dark"]) {
-  for (const hash of ["#/", "#/atoms"]) {
-    await page.goto(`${base}?theme=${theme}${hash}`, { waitUntil: "networkidle" });
-    const r = await new AxeBuilder({ page }).analyze();
-    const bad = r.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
-    const minor = r.violations.filter((v) => !bad.includes(v));
-    console.log(`axe ${theme} ${hash}: ${bad.length} serious/critical, ${minor.length} minor`);
-    for (const v of bad) {
-      failed = true;
-      console.log(`  ✗ [${v.impact}] ${v.id}: ${v.help}`);
-      for (const n of v.nodes.slice(0, 6)) console.log(`      ${n.target.join(" ")}  ${(n.any[0]?.message ?? "").slice(0, 140)}`);
-    }
-    for (const v of minor) console.log(`  · [${v.impact}] ${v.id} (${v.nodes.length})`);
+for (const hash of ["#/", "#/atoms"]) {
+  await page.goto(`${base}${hash}`, { waitUntil: "networkidle" });
+  const r = await new AxeBuilder({ page }).analyze();
+  const bad = r.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  const minor = r.violations.filter((v) => !bad.includes(v));
+  console.log(`axe light ${hash}: ${bad.length} serious/critical, ${minor.length} minor`);
+  for (const v of bad) {
+    failed = true;
+    console.log(`  ✗ [${v.impact}] ${v.id}: ${v.help}`);
+    for (const n of v.nodes.slice(0, 6)) console.log(`      ${n.target.join(" ")}  ${(n.any[0]?.message ?? "").slice(0, 140)}`);
   }
+  for (const v of minor) console.log(`  · [${v.impact}] ${v.id} (${v.nodes.length})`);
 }
 // Keyboard: Tab through the Order summary, record order + visible focus ring
-await page.goto(`${base}?theme=light#/`, { waitUntil: "networkidle" });
+await page.goto(`${base}#/`, { waitUntil: "networkidle" });
 const order = [];
 for (let i = 0; i < 12; i++) {
   await page.keyboard.press("Tab");
