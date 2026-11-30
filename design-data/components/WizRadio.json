@@ -1,0 +1,347 @@
+{
+ "name": "WizRadio",
+ "id": "695:11",
+ "page": "Radio Button",
+ "count": 22,
+ "props": {
+  "Label text#60016:870": {
+   "type": "TEXT",
+   "def": "Label"
+  },
+  "Selected": {
+   "type": "VARIANT",
+   "def": "Unselected",
+   "opts": [
+    "Unselected",
+    "Selected"
+   ]
+  },
+  "State": {
+   "type": "VARIANT",
+   "def": "Default",
+   "opts": [
+    "Disabled",
+    "Default",
+    "Hover",
+    "Pressed",
+    "Focus",
+    "Error"
+   ]
+  },
+  "Label": {
+   "type": "VARIANT",
+   "def": "true",
+   "opts": [
+    "true",
+    "false"
+   ]
+  }
+ },
+ "defaultVariant": "Selected=Unselected, State=Default, Label=true",
+ "default": {
+  "t": "COMPONENT",
+  "n": "Selected=Unselected, State=Default, Label=true",
+  "w": 62,
+  "h": 28,
+  "al": "H 4 0 4 4 8 MIN CENTER AUTO AUTO",
+  "sz": "HH",
+  "c": [
+   {
+    "t": "ELLIPSE",
+    "n": "ring",
+    "w": 16,
+    "h": 16,
+    "sz": "FF",
+    "stroke": [
+     "palette/border/strong"
+    ],
+    "sw": 1.5
+   },
+   {
+    "t": "TEXT",
+    "n": "Label",
+    "h": 20,
+    "sz": "HH",
+    "fill": [
+     "palette/text/primary"
+    ],
+    "txt": "Label",
+    "ts": "Text/SM/Regular"
+   }
+  ]
+ },
+ "defaultWithHidden": {
+  "t": "COMPONENT",
+  "n": "Selected=Unselected, State=Default, Label=true",
+  "w": 62,
+  "h": 28,
+  "al": "H 4 0 4 4 8 MIN CENTER AUTO AUTO",
+  "sz": "HH",
+  "c": [
+   {
+    "t": "ELLIPSE",
+    "n": "ring",
+    "w": 16,
+    "h": 16,
+    "sz": "FF",
+    "stroke": [
+     "palette/border/strong"
+    ],
+    "sw": 1.5
+   },
+   {
+    "t": "TEXT",
+    "n": "Label",
+    "h": 20,
+    "sz": "HH",
+    "fill": [
+     "palette/text/primary"
+    ],
+    "txt": "Label",
+    "ts": "Text/SM/Regular"
+   }
+  ]
+ },
+ "variantDiffs": {
+  "Selected=Unselected, State=Default, Label=false": {
+   ".w": 24,
+   ".h": 24,
+   ".al": "H 4 4 4 4 8 MIN CENTER AUTO AUTO",
+   "/Label.t": "∅",
+   "/Label.h": "∅",
+   "/Label.sz": "∅",
+   "/Label.fill": "∅",
+   "/Label.txt": "∅",
+   "/Label.ts": "∅"
+  },
+  "Selected=Unselected, State=Hover, Label=true": {
+   "/ring.stroke": "palette/border/bold",
+   "/hover-halo.t": "ELLIPSE",
+   "/hover-halo.w": 24,
+   "/hover-halo.h": 24,
+   "/hover-halo.sz": "FF",
+   "/hover-halo.fill": "palette/background/hover"
+  },
+  "Selected=Unselected, State=Pressed, Label=true": {
+   "/ring.stroke": "palette/border/bold",
+   "/pressed-halo.t": "ELLIPSE",
+   "/pressed-halo.w": 24,
+   "/pressed-halo.h": 24,
+   "/pressed-halo.sz": "FF",
+   "/pressed-halo.fill": "palette/background/selected"
+  },
+  "Selected=Unselected, State=Focus, Label=true": {
+   "/focus-ring.t": "ELLIPSE",
+   "/focus-ring.w": 24,
+   "/focus-ring.h": 24,
+   "/focus-ring.sz": "FF",
+   "/focus-ring.stroke": "palette/border/focus",
+   "/focus-ring.sw": 2
+  },
+  "Selected=Unselected, State=Error, Label=true": {
+   "/ring.stroke": "palette/error/main"
+  },
+  "Selected=Unselected, State=Disabled, Label=true": {
+   "/ring.stroke": "palette/border/disabled",
+   "/Label.fill": "palette/text/disabled",
+   "/ring.op": 0.5
+  },
+  "Selected=Selected, State=Default, Label=true": {
+   "/ring.stroke": "palette/primary/main",
+   "/ring.sw": 5
+  },
+  "Selected=Selected, State=Hover, Label=true": {
+   "/ring.stroke": "palette/primary/main",
+   "/ring.sw": 5,
+   "/hover-halo.t": "ELLIPSE",
+   "/hover-halo.w": 24,
+   "/hover-halo.h": 24,
+   "/hover-halo.sz": "FF",
+   "/hover-halo.fill": "palette/background/hover"
+  },
+  "Selected=Selected, State=Pressed, Label=true": {
+   "/ring.stroke": "palette/primary/main",
+   "/ring.sw": 5,
+   "/pressed-halo.t": "ELLIPSE",
+   "/pressed-halo.w": 24,
+   "/pressed-halo.h": 24,
+   "/pressed-halo.sz": "FF",
+   "/pressed-halo.fill": "palette/background/selected"
+  },
+  "Selected=Selected, State=Focus, Label=true": {
+   "/ring.stroke": "palette/primary/main",
+   "/ring.sw": 5,
+   "/focus-ring.t": "ELLIPSE",
+   "/focus-ring.w": 24,
+   "/focus-ring.h": 24,
+   "/focus-ring.sz": "FF",
+   "/focus-ring.stroke": "palette/border/focus",
+   "/focus-ring.sw": 2
+  },
+  "Selected=Selected, State=Disabled, Label=true": {
+   "/ring.stroke": "palette/background/disabled",
+   "/ring.sw": 5,
+   "/Label.fill": "palette/text/disabled"
+  },
+  "Selected=Unselected, State=Hover, Label=false": {
+   ".w": 24,
+   ".h": 24,
+   ".al": "H 4 4 4 4 8 MIN CENTER AUTO AUTO",
+   "/ring.stroke": "palette/border/bold",
+   "/Label.t": "∅",
+   "/Label.h": "∅",
+   "/Label.sz": "∅",
+   "/Label.fill": "∅",
+   "/Label.txt": "∅",
+   "/Label.ts": "∅",
+   "/hover-halo.t": "ELLIPSE",
+   "/hover-halo.w": 24,
+   "/hover-halo.h": 24,
+   "/hover-halo.sz": "FF",
+   "/hover-halo.fill": "palette/background/hover"
+  },
+  "Selected=Unselected, State=Pressed, Label=false": {
+   ".w": 24,
+   ".h": 24,
+   ".al": "H 4 4 4 4 8 MIN CENTER AUTO AUTO",
+   "/ring.stroke": "palette/border/bold",
+   "/Label.t": "∅",
+   "/Label.h": "∅",
+   "/Label.sz": "∅",
+   "/Label.fill": "∅",
+   "/Label.txt": "∅",
+   "/Label.ts": "∅",
+   "/pressed-halo.t": "ELLIPSE",
+   "/pressed-halo.w": 24,
+   "/pressed-halo.h": 24,
+   "/pressed-halo.sz": "FF",
+   "/pressed-halo.fill": "palette/background/selected"
+  },
+  "Selected=Unselected, State=Focus, Label=false": {
+   ".w": 24,
+   ".h": 24,
+   ".al": "H 4 4 4 4 8 MIN CENTER AUTO AUTO",
+   "/Label.t": "∅",
+   "/Label.h": "∅",
+   "/Label.sz": "∅",
+   "/Label.fill": "∅",
+   "/Label.txt": "∅",
+   "/Label.ts": "∅",
+   "/focus-ring.t": "ELLIPSE",
+   "/focus-ring.w": 24,
+   "/focus-ring.h": 24,
+   "/focus-ring.sz": "FF",
+   "/focus-ring.stroke": "palette/border/focus",
+   "/focus-ring.sw": 2
+  },
+  "Selected=Unselected, State=Error, Label=false": {
+   ".w": 24,
+   ".h": 24,
+   ".al": "H 4 4 4 4 8 MIN CENTER AUTO AUTO",
+   "/ring.stroke": "palette/error/main",
+   "/Label.t": "∅",
+   "/Label.h": "∅",
+   "/Label.sz": "∅",
+   "/Label.fill": "∅",
+   "/Label.txt": "∅",
+   "/Label.ts": "∅"
+  },
+  "Selected=Unselected, State=Disabled, Label=false": {
+   ".w": 24,
+   ".h": 24,
+   ".al": "H 4 4 4 4 8 MIN CENTER AUTO AUTO",
+   "/ring.stroke": "palette/border/disabled",
+   "/Label.t": "∅",
+   "/Label.h": "∅",
+   "/Label.sz": "∅",
+   "/Label.fill": "∅",
+   "/Label.txt": "∅",
+   "/Label.ts": "∅",
+   "/ring.op": 0.5
+  },
+  "Selected=Selected, State=Default, Label=false": {
+   ".w": 24,
+   ".h": 24,
+   ".al": "H 4 4 4 4 8 MIN CENTER AUTO AUTO",
+   "/ring.stroke": "palette/primary/main",
+   "/ring.sw": 5,
+   "/Label.t": "∅",
+   "/Label.h": "∅",
+   "/Label.sz": "∅",
+   "/Label.fill": "∅",
+   "/Label.txt": "∅",
+   "/Label.ts": "∅"
+  },
+  "Selected=Selected, State=Hover, Label=false": {
+   ".w": 24,
+   ".h": 24,
+   ".al": "H 4 4 4 4 8 MIN CENTER AUTO AUTO",
+   "/ring.stroke": "palette/primary/main",
+   "/ring.sw": 5,
+   "/Label.t": "∅",
+   "/Label.h": "∅",
+   "/Label.sz": "∅",
+   "/Label.fill": "∅",
+   "/Label.txt": "∅",
+   "/Label.ts": "∅",
+   "/hover-halo.t": "ELLIPSE",
+   "/hover-halo.w": 24,
+   "/hover-halo.h": 24,
+   "/hover-halo.sz": "FF",
+   "/hover-halo.fill": "palette/background/hover"
+  },
+  "Selected=Selected, State=Pressed, Label=false": {
+   ".w": 24,
+   ".h": 24,
+   ".al": "H 4 4 4 4 8 MIN CENTER AUTO AUTO",
+   "/ring.stroke": "palette/primary/main",
+   "/ring.sw": 5,
+   "/Label.t": "∅",
+   "/Label.h": "∅",
+   "/Label.sz": "∅",
+   "/Label.fill": "∅",
+   "/Label.txt": "∅",
+   "/Label.ts": "∅",
+   "/pressed-halo.t": "ELLIPSE",
+   "/pressed-halo.w": 24,
+   "/pressed-halo.h": 24,
+   "/pressed-halo.sz": "FF",
+   "/pressed-halo.fill": "palette/background/selected"
+  },
+  "Selected=Selected, State=Focus, Label=false": {
+   ".w": 24,
+   ".h": 24,
+   ".al": "H 4 4 4 4 8 MIN CENTER AUTO AUTO",
+   "/ring.stroke": "palette/primary/main",
+   "/ring.sw": 5,
+   "/Label.t": "∅",
+   "/Label.h": "∅",
+   "/Label.sz": "∅",
+   "/Label.fill": "∅",
+   "/Label.txt": "∅",
+   "/Label.ts": "∅",
+   "/focus-ring.t": "ELLIPSE",
+   "/focus-ring.w": 24,
+   "/focus-ring.h": 24,
+   "/focus-ring.sz": "FF",
+   "/focus-ring.stroke": "palette/border/focus",
+   "/focus-ring.sw": 2
+  },
+  "Selected=Selected, State=Disabled, Label=false": {
+   ".w": 24,
+   ".h": 24,
+   ".al": "H 4 4 4 4 8 MIN CENTER AUTO AUTO",
+   "/ring.stroke": "palette/background/disabled",
+   "/ring.sw": 5,
+   "/Label.t": "∅",
+   "/Label.h": "∅",
+   "/Label.sz": "∅",
+   "/Label.fill": "∅",
+   "/Label.txt": "∅",
+   "/Label.ts": "∅"
+  }
+ },
+ "snippets": [
+  "// Proposed API — confirm package and props with FE\nimport { useState } from \"react\";\nimport { WizRadio } from \"@wizcommerce/ui\";\n\nconst OPTIONS = [\n  { value: \"standard\", label: \"Standard · 5–7 days\" },\n  { value: \"express\", label: \"Express · 2–3 days\" },\n  { value: \"pickup\", label: \"Pick up in store\", disabled: true },\n];\n\nexport function ShippingMethod() {\n  const [method, setMethod] = useState(\"standard\");\n\n  return (\n    <div role=\"radiogroup\" aria-labelledby=\"shipping-label\">\n      <p id=\"shipping-label\">Shipping method</p>\n      {OPTIONS.map((option) => (\n        <WizRadio\n          key={option.value}\n          name=\"shipping-method\"\n          value={option.value}\n          label={option.label}\n          checked={method === option.value}\n          disabled={option.disabled}\n          onChange={() => setMethod(option.value)}\n        />\n      ))}\n    </div>\n  );\n}"
+ ]
+}

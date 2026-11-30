@@ -1,0 +1,30 @@
+/* WizAvatar — Figma 720:27 */
+.root {
+  --_size: 36px;
+  --_icon: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--_size);
+  height: var(--_size);
+  overflow: hidden;
+  border-radius: var(--wc-shape-radius-full);
+  background: var(--_bg, transparent);
+  color: var(--_fg, var(--wc-palette-text-primary));
+  user-select: none;
+}
+.xs { --_size: 20px; --_icon: 16px; }
+.sm { --_size: 28px; --_icon: 16px; }
+.md { --_size: 36px; --_icon: 20px; }
+.lg { --_size: 44px; --_icon: 24px; }
+.green { --_bg: var(--wc-palette-success-bg); --_fg: var(--wc-palette-success-dark); }
+.red { --_bg: var(--wc-palette-error-bg); --_fg: var(--wc-palette-error-dark); }
+.yellow { --_bg: var(--wc-palette-warning-bg); --_fg: var(--wc-palette-warning-dark); }
+.purple { --_bg: var(--wc-palette-secondary-bg); --_fg: var(--wc-palette-secondary-dark); }
+.blue { --_bg: var(--wc-palette-info-bg); --_fg: var(--wc-palette-info-dark); }
+.icon { --_bg: var(--wc-palette-background-canvas); --_fg: var(--wc-palette-icon-primary); border: 1px solid var(--wc-palette-border-strong); }
+.icon svg { width: var(--_icon); height: var(--_icon); }
+.image { border: 1px solid var(--wc-palette-border-hairline); --_bg: var(--wc-palette-background-muted); }
+.img { width: 100%; height: 100%; object-fit: cover; display: block; }

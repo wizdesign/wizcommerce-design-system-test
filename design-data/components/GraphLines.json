@@ -1,0 +1,93 @@
+{
+ "name": "Graph Lines",
+ "id": "54179:419659",
+ "page": "Graph Lines (Small)",
+ "count": 12,
+ "props": {
+  "Trend": {
+   "type": "VARIANT",
+   "def": "Up",
+   "opts": [
+    "Flat",
+    "Up",
+    "Down"
+   ]
+  },
+  "Tone": {
+   "type": "VARIANT",
+   "def": "Accent",
+   "opts": [
+    "Accent",
+    "Neutral",
+    "Positive",
+    "Negative"
+   ]
+  }
+ },
+ "defaultVariant": "Trend=Up, Tone=Accent",
+ "default": {
+  "t": "COMPONENT",
+  "n": "Trend=Up, Tone=Accent",
+  "w": 88,
+  "h": 26,
+  "sz": "FF",
+  "c": [
+   {
+    "t": "VECTOR",
+    "n": "Vector",
+    "w": 88,
+    "h": 10,
+    "sz": "FF",
+    "stroke": [
+     "palette/primary/main"
+    ],
+    "sw": 1.5,
+    "sa": "CENTER"
+   }
+  ]
+ },
+ "variantDiffs": {
+  "Trend=Up, Tone=Neutral": {
+   "/Vector.stroke": "palette/icon/secondary"
+  },
+  "Trend=Up, Tone=Positive": {
+   "/Vector.stroke": "palette/icon/success"
+  },
+  "Trend=Up, Tone=Negative": {
+   "/Vector.stroke": "palette/icon/error"
+  },
+  "Trend=Flat, Tone=Accent": {
+   "/Vector.h": 3
+  },
+  "Trend=Flat, Tone=Neutral": {
+   "/Vector.h": 3,
+   "/Vector.stroke": "palette/icon/secondary"
+  },
+  "Trend=Flat, Tone=Positive": {
+   "/Vector.h": 3,
+   "/Vector.stroke": "palette/icon/success"
+  },
+  "Trend=Flat, Tone=Negative": {
+   "/Vector.h": 3,
+   "/Vector.stroke": "palette/icon/error"
+  },
+  "Trend=Down, Tone=Accent": {
+   "/Vector.h": 11
+  },
+  "Trend=Down, Tone=Neutral": {
+   "/Vector.h": 11,
+   "/Vector.stroke": "palette/icon/secondary"
+  },
+  "Trend=Down, Tone=Positive": {
+   "/Vector.h": 11,
+   "/Vector.stroke": "palette/icon/success"
+  },
+  "Trend=Down, Tone=Negative": {
+   "/Vector.h": 11,
+   "/Vector.stroke": "palette/icon/error"
+  }
+ },
+ "snippets": [
+  "// Proposed API — confirm package and props with FE\nimport { WizGraphLines } from \"@wizcommerce/ui\";\n\nexport function RevenueTile() {\n  return (\n    <div className=\"kpi-tile\">\n      <span className=\"kpi-label\">Revenue</span>\n      <strong className=\"kpi-value\">$84.2k</strong>\n      <span className=\"kpi-delta\">+12.4% vs last 30 days</span>\n      <WizGraphLines trend=\"up\" tone=\"positive\" aria-hidden=\"true\" />\n    </div>\n  );\n}"
+ ]
+}

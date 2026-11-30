@@ -1,0 +1,23 @@
+/* WizProgressBar — Figma 820:11 */
+.root {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid var(--wc-palette-border-hairline);
+  border-radius: var(--wc-shape-radius-full);
+  background: var(--wc-palette-background-canvas);
+}
+.sm { height: 4px; }
+.fill {
+  position: absolute;
+  inset: -1px auto -1px -1px;
+  border-radius: var(--wc-shape-radius-full);
+  background: var(--wc-palette-success-main);
+  transition: width var(--wc-duration-normal) var(--wc-easing-standard);
+}
+.warning .fill { background: var(--wc-palette-warning-dark); }
+.critical .fill { background: var(--wc-palette-error-main); }
+.brand .fill { background: var(--wc-palette-primary-dark); }

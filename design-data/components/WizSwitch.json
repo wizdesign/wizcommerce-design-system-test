@@ -1,0 +1,287 @@
+{
+ "name": "WizSwitch",
+ "id": "892:9",
+ "page": "Switch",
+ "count": 20,
+ "props": {
+  "Size": {
+   "type": "VARIANT",
+   "def": "md",
+   "opts": [
+    "sm",
+    "md"
+   ]
+  },
+  "Checked": {
+   "type": "VARIANT",
+   "def": "On",
+   "opts": [
+    "On",
+    "Off"
+   ]
+  },
+  "State": {
+   "type": "VARIANT",
+   "def": "Default",
+   "opts": [
+    "Default",
+    "Disabled",
+    "Hover",
+    "Pressed",
+    "Focus"
+   ]
+  }
+ },
+ "defaultVariant": "Size=md, Checked=On, State=Default",
+ "default": {
+  "t": "COMPONENT",
+  "n": "Size=md, Checked=On, State=Default",
+  "w": 44,
+  "h": 24,
+  "al": "H 2 2 2 2 0 MAX CENTER FIXED AUTO",
+  "sz": "FH",
+  "r": 999,
+  "rv": "shape/radius/full",
+  "fill": [
+   "palette/success/main"
+  ],
+  "c": [
+   {
+    "t": "FRAME",
+    "n": "knob",
+    "w": 20,
+    "h": 20,
+    "sz": "FF",
+    "r": 999,
+    "rv": "shape/radius/full",
+    "fill": [
+     "palette/background/surface"
+    ],
+    "c": []
+   }
+  ]
+ },
+ "defaultWithHidden": {
+  "t": "COMPONENT",
+  "n": "Size=md, Checked=On, State=Default",
+  "w": 44,
+  "h": 24,
+  "al": "H 2 2 2 2 0 MAX CENTER FIXED AUTO",
+  "sz": "FH",
+  "r": 999,
+  "rv": "shape/radius/full",
+  "fill": [
+   "palette/success/main"
+  ],
+  "c": [
+   {
+    "t": "FRAME",
+    "n": "knob",
+    "w": 20,
+    "h": 20,
+    "sz": "FF",
+    "r": 999,
+    "rv": "shape/radius/full",
+    "fill": [
+     "palette/background/surface"
+    ],
+    "c": []
+   }
+  ]
+ },
+ "variantDiffs": {
+  "Size=sm, Checked=On, State=Default": {
+   ".w": 32,
+   ".h": 16,
+   "/knob.w": 12,
+   "/knob.h": 12
+  },
+  "Size=md, Checked=Off, State=Default": {
+   ".al": "H 2 2 2 2 0 MIN CENTER FIXED AUTO",
+   ".fill": "∅",
+   "/knob.fill": "palette/border/strong",
+   ".stroke": "palette/border/default",
+   ".sw": 1
+  },
+  "Size=sm, Checked=Off, State=Default": {
+   ".w": 32,
+   ".h": 16,
+   ".al": "H 2 2 2 2 0 MIN CENTER FIXED AUTO",
+   ".fill": "∅",
+   "/knob.w": 12,
+   "/knob.h": 12,
+   "/knob.fill": "palette/border/strong",
+   ".stroke": "palette/border/default",
+   ".sw": 1
+  },
+  "Size=md, Checked=On, State=Disabled": {
+   ".fill": "palette/background/disabled"
+  },
+  "Size=sm, Checked=On, State=Disabled": {
+   ".w": 32,
+   ".h": 16,
+   ".fill": "palette/background/disabled",
+   "/knob.w": 12,
+   "/knob.h": 12
+  },
+  "Size=md, Checked=Off, State=Disabled": {
+   ".al": "H 2 2 2 2 0 MIN CENTER FIXED AUTO",
+   ".fill": "∅",
+   "/knob.fill": "palette/background/disabled",
+   ".stroke": "palette/border/disabled",
+   ".sw": 1
+  },
+  "Size=sm, Checked=Off, State=Disabled": {
+   ".w": 32,
+   ".h": 16,
+   ".al": "H 2 2 2 2 0 MIN CENTER FIXED AUTO",
+   ".fill": "∅",
+   "/knob.w": 12,
+   "/knob.h": 12,
+   "/knob.fill": "palette/background/disabled",
+   ".stroke": "palette/border/disabled",
+   ".sw": 1
+  },
+  "Size=md, Checked=On, State=Hover": {
+   "/halo.t": "ELLIPSE",
+   "/halo.w": 28,
+   "/halo.h": 28,
+   "/halo.sz": "FF",
+   "/halo.fill": "palette/background/hover"
+  },
+  "Size=sm, Checked=On, State=Hover": {
+   ".w": 32,
+   ".h": 16,
+   "/knob.w": 12,
+   "/knob.h": 12,
+   "/halo.t": "ELLIPSE",
+   "/halo.w": 20,
+   "/halo.h": 20,
+   "/halo.sz": "FF",
+   "/halo.fill": "palette/background/hover"
+  },
+  "Size=md, Checked=Off, State=Hover": {
+   ".al": "H 2 2 2 2 0 MIN CENTER FIXED AUTO",
+   ".fill": "∅",
+   "/knob.fill": "palette/border/strong",
+   ".stroke": "palette/border/bold",
+   ".sw": 1,
+   "/halo.t": "ELLIPSE",
+   "/halo.w": 28,
+   "/halo.h": 28,
+   "/halo.sz": "FF",
+   "/halo.fill": "palette/background/hover"
+  },
+  "Size=sm, Checked=Off, State=Hover": {
+   ".w": 32,
+   ".h": 16,
+   ".al": "H 2 2 2 2 0 MIN CENTER FIXED AUTO",
+   ".fill": "∅",
+   "/knob.w": 12,
+   "/knob.h": 12,
+   "/knob.fill": "palette/border/strong",
+   ".stroke": "palette/border/bold",
+   ".sw": 1,
+   "/halo.t": "ELLIPSE",
+   "/halo.w": 20,
+   "/halo.h": 20,
+   "/halo.sz": "FF",
+   "/halo.fill": "palette/background/hover"
+  },
+  "Size=md, Checked=On, State=Pressed": {
+   "/halo.t": "ELLIPSE",
+   "/halo.w": 28,
+   "/halo.h": 28,
+   "/halo.sz": "FF",
+   "/halo.fill": "palette/background/selected"
+  },
+  "Size=sm, Checked=On, State=Pressed": {
+   ".w": 32,
+   ".h": 16,
+   "/knob.w": 12,
+   "/knob.h": 12,
+   "/halo.t": "ELLIPSE",
+   "/halo.w": 20,
+   "/halo.h": 20,
+   "/halo.sz": "FF",
+   "/halo.fill": "palette/background/selected"
+  },
+  "Size=md, Checked=Off, State=Pressed": {
+   ".al": "H 2 2 2 2 0 MIN CENTER FIXED AUTO",
+   ".fill": "∅",
+   "/knob.fill": "palette/border/strong",
+   ".stroke": "palette/border/default",
+   ".sw": 1,
+   "/halo.t": "ELLIPSE",
+   "/halo.w": 28,
+   "/halo.h": 28,
+   "/halo.sz": "FF",
+   "/halo.fill": "palette/background/selected"
+  },
+  "Size=sm, Checked=Off, State=Pressed": {
+   ".w": 32,
+   ".h": 16,
+   ".al": "H 2 2 2 2 0 MIN CENTER FIXED AUTO",
+   ".fill": "∅",
+   "/knob.w": 12,
+   "/knob.h": 12,
+   "/knob.fill": "palette/border/strong",
+   ".stroke": "palette/border/default",
+   ".sw": 1,
+   "/halo.t": "ELLIPSE",
+   "/halo.w": 20,
+   "/halo.h": 20,
+   "/halo.sz": "FF",
+   "/halo.fill": "palette/background/selected"
+  },
+  "Size=md, Checked=On, State=Focus": {
+   ".stroke": "palette/border/focus",
+   ".sw": 2
+  },
+  "Size=sm, Checked=On, State=Focus": {
+   ".w": 32,
+   ".h": 16,
+   "/knob.w": 12,
+   "/knob.h": 12,
+   ".stroke": "palette/border/focus",
+   ".sw": 2
+  },
+  "Size=md, Checked=Off, State=Focus": {
+   ".al": "H 2 2 2 2 0 MIN CENTER FIXED AUTO",
+   ".fill": "∅",
+   "/knob.fill": "palette/border/strong",
+   ".stroke": "palette/border/default",
+   ".sw": 1,
+   "/focus ring.t": "FRAME",
+   "/focus ring.w": 44,
+   "/focus ring.h": 24,
+   "/focus ring.sz": "FF",
+   "/focus ring.r": 999,
+   "/focus ring.rv": "shape/radius/full",
+   "/focus ring.stroke": "palette/border/focus",
+   "/focus ring.sw": 2
+  },
+  "Size=sm, Checked=Off, State=Focus": {
+   ".w": 32,
+   ".h": 16,
+   ".al": "H 2 2 2 2 0 MIN CENTER FIXED AUTO",
+   ".fill": "∅",
+   "/knob.w": 12,
+   "/knob.h": 12,
+   "/knob.fill": "palette/border/strong",
+   ".stroke": "palette/border/default",
+   ".sw": 1,
+   "/focus ring.t": "FRAME",
+   "/focus ring.w": 32,
+   "/focus ring.h": 16,
+   "/focus ring.sz": "FF",
+   "/focus ring.r": 999,
+   "/focus ring.rv": "shape/radius/full",
+   "/focus ring.stroke": "palette/border/focus",
+   "/focus ring.sw": 2
+  }
+ },
+ "snippets": [
+  "// Proposed API — confirm package and props with FE\nimport { useState } from \"react\";\nimport { WizSwitch } from \"@wizcommerce/ui\";\n\n// Renders <button role=\"switch\" aria-checked={checked}>\nexport function NotificationSettings() {\n  const [shipAlerts, setShipAlerts] = useState(true);\n\n  return (\n    <div className=\"setting-row\">\n      <label id=\"ship-alerts-label\">\n        Email me when an order ships\n      </label>\n      <WizSwitch\n        id=\"ship-alerts\"\n        size=\"md\"\n        checked={shipAlerts}\n        disabled={false}\n        aria-labelledby=\"ship-alerts-label\"\n        onCheckedChange={setShipAlerts}\n      />\n    </div>\n  );\n}"
+ ]
+}

@@ -1,0 +1,10 @@
+/* General Sans (Fontshare, free) + JetBrains Mono (Google Fonts). RecifeText is licensed:
+   it is used only if installed on the viewer's machine, otherwise Georgia, serif. */
+@import url("https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap");
+
+@font-face { font-family: "RecifeText"; font-weight: 300; src: local("RecifeText-Light"), local("RecifeText Light"); font-display: swap; }
+@font-face { font-family: "RecifeText"; font-weight: 350; src: local("RecifeText-Book"), local("RecifeText Book"); font-display: swap; }
+@font-face { font-family: "RecifeText"; font-weight: 400; src: local("RecifeText-Regular"), local("RecifeText Regular"); font-display: swap; }
+@font-face { font-family: "RecifeText"; font-weight: 500; src: local("RecifeText-Medium"), local("RecifeTextTESTFONT-Medium"), local("RecifeText Medium"); font-display: swap; }
+@font-face { font-family: "RecifeText"; font-weight: 600; src: local("RecifeText-SemiBold"), local("RecifeText SemiBold"); font-display: swap; }

@@ -1,0 +1,158 @@
+/* WizButton — Figma 440:99. All values are tokens. */
+.root {
+  --_bg: transparent;
+  --_fg: var(--wc-palette-text-inverse);
+  --_border: transparent;
+  --_ring-radius: var(--wc-shape-radius-xs);
+  --_ring: var(--wc-palette-border-focus);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wc-spacing-component-xs);
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 var(--wc-spacing-component-lg);
+  margin: 0;
+  border: 1px solid var(--_border);
+  border-radius: var(--wc-shape-radius-none);
+  background: var(--_bg);
+  color: var(--_fg);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--wc-duration-fast) var(--wc-easing-standard),
+    border-color var(--wc-duration-fast) var(--wc-easing-standard),
+    color var(--wc-duration-fast) var(--wc-easing-standard);
+}
+.root:focus { outline: none; }
+.root:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: -5px; /* 1px border + 4px gap */
+  border: 2px solid var(--_ring);
+  border-radius: var(--_ring-radius);
+  pointer-events: none;
+}
+.root:disabled, .root[aria-disabled="true"] { cursor: not-allowed; }
+
+/* Sizes */
+.sm { height: 32px; }
+.md { height: 40px; }
+.lg { height: 48px; }
+.iconOnly { padding: 0; }
+.iconOnly.sm { width: 32px; }
+.iconOnly.md { width: 40px; }
+.iconOnly.lg { width: 48px; }
+
+.icon { display: inline-flex; flex: none; }
+.icon svg { width: var(--_icon, 16px); height: var(--_icon, 16px); }
+.sm { --_icon: 16px; }
+.md { --_icon: 18px; }
+.lg { --_icon: 20px; }
+
+.label { display: inline-block; }
+
+/* Variant: Black */
+.black { --_bg: var(--wc-palette-background-bold); --_fg: var(--wc-palette-text-inverse); }
+@media (hover: hover) { .black:hover:not(:disabled):not(.loading) { --_bg: var(--wc-palette-background-bold-hover); } }
+.black:active:not(:disabled) { --_bg: var(--wc-palette-background-bold-pressed); }
+.black:disabled { --_bg: var(--wc-palette-background-bold-disabled); --_fg: var(--wc-palette-text-disabled); }
+
+/* Variant: Black Outlined */
+.blackOutlined { --_border: var(--wc-palette-border-bold); --_fg: var(--wc-palette-text-primary); }
+@media (hover: hover) { .blackOutlined:hover:not(:disabled):not(.loading) { --_bg: var(--wc-palette-background-hover); } }
+.blackOutlined:active:not(:disabled) { --_bg: var(--wc-palette-background-selected); }
+.blackOutlined:disabled { --_bg: var(--wc-palette-background-muted); --_border: var(--wc-palette-border-strong); --_fg: var(--wc-palette-text-disabled); }
+
+/* Variant: Error Outlined */
+.errorOutlined { --_border: var(--wc-palette-error-main); --_fg: var(--wc-palette-error-main); }
+@media (hover: hover) { .errorOutlined:hover:not(:disabled):not(.loading) { --_bg: var(--wc-palette-error-bg); } }
+.errorOutlined:active:not(:disabled) { --_bg: var(--wc-palette-error-bg); --_border: var(--wc-palette-error-dark); --_fg: var(--wc-palette-error-dark); }
+.errorOutlined:disabled { --_border: var(--wc-palette-border-disabled); --_fg: var(--wc-palette-text-disabled); }
+
+/* Variant: White Outlined (for dark/media backgrounds) */
+.whiteOutlined { --_border: var(--wc-palette-border-white); --_fg: var(--wc-palette-text-inverse); }
+@media (hover: hover) { .whiteOutlined:hover:not(:disabled):not(.loading) { --_bg: var(--wc-palette-inverse-hover); } }
+.whiteOutlined:active:not(:disabled) { --_bg: var(--wc-palette-inverse-pressed); }
+.whiteOutlined:disabled { --_border: var(--wc-palette-inverse-border-disabled); --_fg: var(--wc-palette-inverse-text-disabled); }
+
+/* Variant: Text */
+.text {
+  --_fg: var(--wc-palette-primary-text);
+  height: 24px;
+  padding: 0 var(--wc-spacing-1);
+  border-radius: var(--wc-shape-radius-xs);
+  --_ring-radius: var(--wc-shape-radius-sm);
+}
+@media (hover: hover) { .text:hover:not(:disabled):not(.loading) { --_bg: var(--wc-palette-primary-bg); } }
+/* Figma binds Pressed to palette/tonal/pressed, which is not in the token set (see REPORT.md).
+   Using palette/primary/bg (the Hover fill) until the token exists. */
+.text:active:not(:disabled) { --_bg: var(--wc-palette-primary-bg); }
+.text:disabled { --_fg: var(--wc-palette-text-disabled); }
+.text.iconOnly { width: 24px; }
+
+/* Variant: WizPilot (gradient text link) */
+.wizpilot {
+  --_fg: var(--wc-palette-secondary-main);
+  --_ring: var(--wc-palette-secondary-main);
+  height: 24px;
+  padding: 0;
+  border-radius: var(--wc-shape-radius-xs);
+  --_ring-radius: var(--wc-shape-radius-sm);
+}
+.wizpilot.lg { height: auto; }
+.wizpilot .label {
+  background: linear-gradient(90deg, var(--wc-palette-secondary-main) 0%, var(--wc-palette-secondary-dark) 48%, var(--wc-palette-secondary-main) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@media (hover: hover) { .wizpilot:hover:not(:disabled):not(.loading) .label { background: none; -webkit-text-fill-color: var(--wc-palette-secondary-main); } }
+.wizpilot:active:not(:disabled) .label { background: none; -webkit-text-fill-color: var(--wc-palette-secondary-dark); }
+.wizpilot:disabled .label { background: none; -webkit-text-fill-color: var(--wc-palette-text-disabled); }
+
+/* Variant: WizPilot Ask / Summarize (pill with mark) */
+.wizpilotPill {
+  --_bg: var(--wc-palette-background-surface);
+  --_fg: var(--wc-palette-text-primary);
+  --_ring: var(--wc-palette-secondary-main);
+  --_ring-radius: var(--wc-shape-radius-full);
+  padding: 0 var(--wc-spacing-4) 0 var(--wc-spacing-component-sm);
+  border-radius: var(--wc-shape-radius-full);
+}
+.wizpilotPill.lg { padding-left: var(--wc-spacing-component-md); }
+@media (hover: hover) { .wizpilotPill:hover:not(:disabled):not(.loading) { --_bg: var(--wc-palette-background-hover); } }
+.wizpilotPill:active:not(:disabled) { --_bg: var(--wc-palette-background-selected); }
+.wizpilotPill:disabled { --_fg: var(--wc-palette-text-disabled); }
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: var(--wc-shape-radius-full);
+  background: var(--wc-palette-background-bold);
+}
+.wizpilotPill:disabled .mark path { fill: var(--wc-palette-background-surface); }
+
+/* Loading */
+.loading { cursor: progress; }
+.loading:not(.wizpilotPill) .label,
+.loading:not(.wizpilotPill) .icon { opacity: 0; }
+.spinner {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--_fg);
+  animation: spin var(--wc-duration-slowest) var(--wc-easing-linear) infinite;
+}
+.loading:not(.wizpilotPill) .spinner { position: absolute; left: 50%; top: 50%; margin: -8px 0 0 -8px; }
+.wizpilot .spinner { color: var(--wc-palette-secondary-main); }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: var(--wc-duration-slowest); animation-iteration-count: 3; } }
+
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@keyframes spin { to { transform: rotate(360deg); } }

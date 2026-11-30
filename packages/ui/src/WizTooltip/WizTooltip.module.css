@@ -1,0 +1,25 @@
+/* WizTooltip — Figma 58133:2922 */
+.anchor { position: relative; display: inline-flex; }
+.tip {
+  position: absolute;
+  z-index: 1000;
+  left: 50%;
+  bottom: calc(100% + var(--wc-spacing-2));
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 320px;
+  padding: var(--wc-spacing-1) var(--wc-spacing-2);
+  border: 1px solid var(--wc-palette-border-bold);
+  border-radius: var(--wc-shape-radius-sm);
+  background: var(--wc-palette-background-tooltip);
+  color: var(--wc-palette-text-inverse);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--wc-duration-fast) var(--wc-easing-enter), visibility 0s linear var(--wc-duration-fast);
+}
+.bottom { bottom: auto; top: calc(100% + var(--wc-spacing-2)); }
+.open { opacity: 1; visibility: visible; transition: opacity var(--wc-duration-fast) var(--wc-easing-enter); }
+.md { padding: var(--wc-spacing-2) var(--wc-spacing-3); }
+.lg { padding: var(--wc-spacing-2) var(--wc-spacing-4); }

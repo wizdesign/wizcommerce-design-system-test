@@ -1,0 +1,62 @@
+{
+ "name": "WizKeyValueRow",
+ "id": "60540:178228",
+ "page": "Key Value Row",
+ "count": 1,
+ "props": {
+  "Label#60540:0": {
+   "type": "TEXT",
+   "def": "Property name"
+  },
+  "Value#60540:1": {
+   "type": "TEXT",
+   "def": "Value"
+  },
+  "Property 1": {
+   "type": "VARIANT",
+   "def": "Default",
+   "opts": [
+    "Default"
+   ]
+  }
+ },
+ "defaultVariant": "Property 1=Default",
+ "default": {
+  "t": "COMPONENT",
+  "n": "Property 1=Default",
+  "w": 480,
+  "h": 36,
+  "al": "H 8 0 8 0 16 MIN MIN FIXED AUTO",
+  "alv": "itemSpacing=spacing/4",
+  "sz": "FH",
+  "c": [
+   {
+    "t": "TEXT",
+    "n": "Label",
+    "h": 20,
+    "sz": "HH",
+    "fill": [
+     "palette/text/secondary"
+    ],
+    "txt": "Property name",
+    "ts": "Text/SM/Regular"
+   },
+   {
+    "t": "TEXT",
+    "n": "Value",
+    "h": 20,
+    "sz": "FH",
+    "fill": [
+     "palette/text/primary"
+    ],
+    "txt": "Value",
+    "ts": "Text/SM/Regular",
+    "ta": "RIGHT"
+   }
+  ]
+ },
+ "variantDiffs": {},
+ "snippets": [
+  "// Proposed API — confirm package and props with FE\nimport { WizKeyValueRow, WizDivider } from \"@wizcommerce/ui\";\n\nexport function OrderSummary({ order }) {\n  return (\n    <section aria-label=\"Order summary\">\n      <dl>\n        <WizKeyValueRow label=\"Subtotal\" value={order.subtotal} />\n        <WizKeyValueRow label=\"Discount\" value={order.discount} />\n        <WizKeyValueRow label=\"Shipping\" value={order.shipping} />\n        <WizKeyValueRow label=\"Tax\" value={order.tax} />\n      </dl>\n      <WizDivider />\n      <dl>\n        <WizKeyValueRow label=\"Total\" value={order.total} />\n      </dl>\n    </section>\n  );\n}"
+ ]
+}

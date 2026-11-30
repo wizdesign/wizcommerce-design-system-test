@@ -1,0 +1,11 @@
+{
+  "name": "wizcommerce-ui-workspace",
+  "private": true,
+  "packageManager": "pnpm@12.23.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "pnpm --filter @wizcommerce/tokens build && pnpm --filter @wizcommerce/ui build && pnpm --filter playground build",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "dev": "pnpm --filter playground dev"
+  }
+}

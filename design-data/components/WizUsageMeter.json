@@ -1,0 +1,326 @@
+{
+ "name": "WizUsageMeter",
+ "id": "59230:590903",
+ "page": "Progress Bar",
+ "count": 3,
+ "props": {
+  "Plan label#59230:0": {
+   "type": "TEXT",
+   "def": "6,000 plan"
+  },
+  "Cap label#59230:4": {
+   "type": "TEXT",
+   "def": "7,200 overage cap"
+  },
+  "State": {
+   "type": "VARIANT",
+   "def": "On track",
+   "opts": [
+    "On track",
+    "Over plan",
+    "Paused"
+   ]
+  }
+ },
+ "defaultVariant": "State=On track",
+ "default": {
+  "t": "COMPONENT",
+  "n": "State=On track",
+  "w": 720,
+  "h": 34,
+  "al": "V 0 0 0 0 8 MIN MIN AUTO FIXED",
+  "alv": "itemSpacing=spacing/2",
+  "sz": "FH",
+  "c": [
+   {
+    "t": "FRAME",
+    "n": "track",
+    "w": 720,
+    "h": 8,
+    "al": "H 0 0 0 0 4 MIN MIN FIXED AUTO",
+    "alv": "itemSpacing=spacing/1",
+    "sz": "FH",
+    "c": [
+     {
+      "t": "FRAME",
+      "n": "plan",
+      "w": 596,
+      "h": 8,
+      "al": "H 0 321 0 0 0 MIN MIN FIXED FIXED",
+      "sz": "FF",
+      "r": 999,
+      "rv": "shape/radius/full",
+      "fill": [
+       "palette/background/muted"
+      ],
+      "c": [
+       {
+        "t": "FRAME",
+        "n": "used",
+        "w": 275,
+        "h": 8,
+        "sz": "FF",
+        "r": 999,
+        "rv": "shape/radius/full",
+        "fill": [
+         "palette/primary/main"
+        ],
+        "c": []
+       }
+      ]
+     },
+     {
+      "t": "FRAME",
+      "n": "overage",
+      "w": 120,
+      "h": 8,
+      "al": "H 0 120 0 0 0 MIN MIN FIXED FIXED",
+      "sz": "FF",
+      "r": 999,
+      "rv": "shape/radius/full",
+      "fill": [
+       "palette/warning/bg"
+      ],
+      "c": [
+       {
+        "t": "FRAME",
+        "n": "used",
+        "hidden": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "FRAME",
+    "n": "labels",
+    "w": 720,
+    "h": 18,
+    "al": "H 0 0 0 0 4 MIN MIN FIXED AUTO",
+    "alv": "itemSpacing=spacing/1",
+    "sz": "FH",
+    "c": [
+     {
+      "t": "FRAME",
+      "n": "plan label",
+      "w": 596,
+      "h": 18,
+      "al": "H 0 0 0 0 0 MAX MIN FIXED AUTO",
+      "sz": "FH",
+      "c": [
+       {
+        "t": "TEXT",
+        "n": "Plan label",
+        "h": 18,
+        "sz": "HH",
+        "fill": [
+         "palette/text/secondary"
+        ],
+        "txt": "6,000 plan",
+        "ts": "Text/XS/Regular"
+       }
+      ]
+     },
+     {
+      "t": "FRAME",
+      "n": "cap label",
+      "w": 120,
+      "h": 18,
+      "al": "H 0 0 0 0 0 MAX MIN FIXED AUTO",
+      "sz": "FH",
+      "c": [
+       {
+        "t": "TEXT",
+        "n": "Cap label",
+        "h": 18,
+        "sz": "HH",
+        "fill": [
+         "palette/text/secondary"
+        ],
+        "txt": "7,200 overage cap",
+        "ts": "Text/XS/Regular"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "defaultWithHidden": {
+  "t": "COMPONENT",
+  "n": "State=On track",
+  "w": 720,
+  "h": 34,
+  "al": "V 0 0 0 0 8 MIN MIN AUTO FIXED",
+  "alv": "itemSpacing=spacing/2",
+  "sz": "FH",
+  "c": [
+   {
+    "t": "FRAME",
+    "n": "track",
+    "w": 720,
+    "h": 8,
+    "al": "H 0 0 0 0 4 MIN MIN FIXED AUTO",
+    "alv": "itemSpacing=spacing/1",
+    "sz": "FH",
+    "c": [
+     {
+      "t": "FRAME",
+      "n": "plan",
+      "w": 596,
+      "h": 8,
+      "al": "H 0 321 0 0 0 MIN MIN FIXED FIXED",
+      "sz": "FF",
+      "r": 999,
+      "rv": "shape/radius/full",
+      "fill": [
+       "palette/background/muted"
+      ],
+      "c": [
+       {
+        "t": "FRAME",
+        "n": "used",
+        "w": 275,
+        "h": 8,
+        "sz": "FF",
+        "r": 999,
+        "rv": "shape/radius/full",
+        "fill": [
+         "palette/primary/main"
+        ],
+        "c": []
+       }
+      ]
+     },
+     {
+      "t": "FRAME",
+      "n": "overage",
+      "w": 120,
+      "h": 8,
+      "al": "H 0 120 0 0 0 MIN MIN FIXED FIXED",
+      "sz": "FF",
+      "r": 999,
+      "rv": "shape/radius/full",
+      "fill": [
+       "palette/warning/bg"
+      ],
+      "c": [
+       {
+        "t": "FRAME",
+        "n": "used",
+        "hidden": true,
+        "w": 1,
+        "h": 8,
+        "sz": "FF",
+        "r": 999,
+        "rv": "shape/radius/full",
+        "fill": [
+         "palette/warning/main"
+        ],
+        "c": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "FRAME",
+    "n": "labels",
+    "w": 720,
+    "h": 18,
+    "al": "H 0 0 0 0 4 MIN MIN FIXED AUTO",
+    "alv": "itemSpacing=spacing/1",
+    "sz": "FH",
+    "c": [
+     {
+      "t": "FRAME",
+      "n": "plan label",
+      "w": 596,
+      "h": 18,
+      "al": "H 0 0 0 0 0 MAX MIN FIXED AUTO",
+      "sz": "FH",
+      "c": [
+       {
+        "t": "TEXT",
+        "n": "Plan label",
+        "h": 18,
+        "sz": "HH",
+        "fill": [
+         "palette/text/secondary"
+        ],
+        "txt": "6,000 plan",
+        "ts": "Text/XS/Regular"
+       }
+      ]
+     },
+     {
+      "t": "FRAME",
+      "n": "cap label",
+      "w": 120,
+      "h": 18,
+      "al": "H 0 0 0 0 0 MAX MIN FIXED AUTO",
+      "sz": "FH",
+      "c": [
+       {
+        "t": "TEXT",
+        "n": "Cap label",
+        "h": 18,
+        "sz": "HH",
+        "fill": [
+         "palette/text/secondary"
+        ],
+        "txt": "7,200 overage cap",
+        "ts": "Text/XS/Regular"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "variantDiffs": {
+  "State=Over plan": {
+   "/track/plan.al": "H 0 0 0 0 0 MIN MIN FIXED FIXED",
+   "/track/plan/used.w": 596,
+   "/track/overage.al": "H 0 72 0 0 0 MIN MIN FIXED FIXED",
+   "/track/overage/used.hidden": "∅",
+   "/labels/plan label.al": "H 0 0 0 0 0 SPACE_BETWEEN MIN FIXED AUTO",
+   "/labels/cap label/Cap label.fill": "palette/warning/dark",
+   "/track/overage/used.w": 48,
+   "/track/overage/used.h": 8,
+   "/track/overage/used.sz": "FF",
+   "/track/overage/used.r": 999,
+   "/track/overage/used.rv": "shape/radius/full",
+   "/track/overage/used.fill": "palette/warning/main",
+   "/labels/plan label/State.t": "TEXT",
+   "/labels/plan label/State.h": 18,
+   "/labels/plan label/State.sz": "HH",
+   "/labels/plan label/State.fill": "palette/warning/text",
+   "/labels/plan label/State.txt": "Over plan",
+   "/labels/plan label/State.ts": "Text/XS/Medium"
+  },
+  "State=Paused": {
+   "/track/plan.al": "H 0 0 0 0 0 MIN MIN FIXED FIXED",
+   "/track/plan/used.w": 596,
+   "/track/overage.al": "H 0 0 0 0 0 MIN MIN FIXED FIXED",
+   "/track/overage/used.hidden": "∅",
+   "/labels/plan label.al": "H 0 0 0 0 0 SPACE_BETWEEN MIN FIXED AUTO",
+   "/labels/cap label/Cap label.fill": "palette/error/main",
+   "/track/overage/used.w": 120,
+   "/track/overage/used.h": 8,
+   "/track/overage/used.sz": "FF",
+   "/track/overage/used.r": 999,
+   "/track/overage/used.rv": "shape/radius/full",
+   "/track/overage/used.fill": "palette/error/main",
+   "/labels/plan label/State.t": "TEXT",
+   "/labels/plan label/State.h": 18,
+   "/labels/plan label/State.sz": "HH",
+   "/labels/plan label/State.fill": "palette/error/text",
+   "/labels/plan label/State.txt": "Paused",
+   "/labels/plan label/State.ts": "Text/XS/Medium"
+  }
+ },
+ "snippets": [
+  "// Proposed API — confirm package and props with FE\nimport { WizUsageMeter } from \"@wizcommerce/ui\";\n\nexport function CreditUsage({ used, plan, cap, paused }) {\n  const state = paused\n    ? \"paused\"\n    : used > plan\n      ? \"overPlan\"\n      : \"onTrack\";\n\n  return (\n    <WizUsageMeter\n      state={state}\n      used={used}\n      plan={plan}\n      cap={cap}\n      planLabel={`${plan.toLocaleString(\"en-US\")} plan`}\n      capLabel={`${cap.toLocaleString(\"en-US\")} overage cap`}\n      aria-label=\"WizPilot credits used\"\n    />\n  );\n}"
+ ]
+}

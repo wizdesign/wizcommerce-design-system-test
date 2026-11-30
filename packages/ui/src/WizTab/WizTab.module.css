@@ -1,0 +1,98 @@
+/* WizTab — Figma 878:9 */
+.root {
+  --_bg: transparent;
+  --_fg: var(--wc-palette-text-secondary);
+  --_border: transparent;
+  --_ring-radius: var(--wc-shape-radius-sm);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wc-spacing-1);
+  box-sizing: border-box;
+  height: 32px;
+  margin: 0;
+  padding: var(--wc-spacing-component-xs) var(--wc-spacing-component-lg);
+  border: 1px solid var(--_border);
+  border-radius: var(--wc-shape-radius-xs);
+  background: var(--_bg);
+  color: var(--_fg);
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--wc-duration-fast) var(--wc-easing-standard), color var(--wc-duration-fast) var(--wc-easing-standard);
+}
+.root:focus { outline: none; }
+.root:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 2px solid var(--wc-palette-border-focus);
+  border-radius: var(--_ring-radius);
+  pointer-events: none;
+}
+@media (hover: hover) { .root:hover:not(:disabled):not([aria-disabled="true"]) { --_bg: var(--wc-palette-background-hover); } }
+.root:active:not(:disabled):not([aria-disabled="true"]) { --_bg: var(--wc-palette-background-selected); }
+.root:disabled, .root[aria-disabled="true"] { --_fg: var(--wc-palette-text-disabled); cursor: not-allowed; }
+
+/* Chip (default) */
+.chip.selected { --_bg: var(--wc-palette-background-surface); --_border: var(--wc-palette-border-default); --_fg: var(--wc-palette-text-primary); }
+
+/* Underline */
+.underline {
+  height: 40px;
+  padding: var(--wc-spacing-component-sm) var(--wc-spacing-3);
+  gap: var(--wc-spacing-component-xs);
+  border-width: 0 0 2px 0;
+  border-radius: 0;
+  --_ring-radius: var(--wc-shape-radius-xs);
+}
+.underline.selected { --_border: var(--wc-palette-border-bold); --_fg: var(--wc-palette-text-primary); }
+
+/* Chip - rounded / Chip - square */
+.chipRounded, .chipSquare {
+  --_bg: var(--wc-palette-background-surface);
+  --_border: var(--wc-palette-border-default);
+  height: 40px;
+  padding: var(--wc-spacing-component-sm) var(--wc-spacing-component-md);
+}
+.chipRounded { border-radius: var(--wc-shape-radius-full); --_ring-radius: var(--wc-shape-radius-full); }
+.chipSquare { border-radius: var(--wc-shape-radius-sm); --_ring-radius: var(--wc-shape-radius-md); }
+:is(.chipRounded, .chipSquare).selected { --_bg: var(--wc-palette-background-bold); --_fg: var(--wc-palette-text-inverse); }
+@media (hover: hover) { :is(.chipRounded, .chipSquare).selected:hover:not(:disabled) { --_bg: var(--wc-palette-background-bold); } }
+:is(.chipRounded, .chipSquare):is(:disabled, [aria-disabled="true"]) { --_bg: var(--wc-palette-background-bold-disabled); --_border: transparent; }
+
+/* Segment */
+.segment { padding: 0 var(--wc-spacing-component-sm); gap: var(--wc-spacing-component-xs); }
+.segment.selected, .segmentIcon.selected { --_bg: var(--wc-palette-background-surface); --_border: var(--wc-palette-border-hairline); --_fg: var(--wc-palette-text-primary); }
+.segmentIcon { width: 36px; padding: 0; --_fg: var(--wc-palette-icon-secondary); }
+.segmentIcon.selected { --_fg: var(--wc-palette-icon-primary); }
+.segmentIcon:is(:disabled, [aria-disabled="true"]) { --_fg: var(--wc-palette-icon-disabled); }
+.segmentIcon:is(:disabled, [aria-disabled="true"]) .icon { opacity: 0.4; }
+.segmentSmall {
+  height: 24px;
+  padding: 0 var(--wc-spacing-3);
+  gap: var(--wc-spacing-component-xs);
+  border-width: 0;
+  border-radius: var(--wc-shape-radius-sm);
+  --_ring-radius: var(--wc-shape-radius-md);
+}
+.segmentSmall.selected { --_bg: var(--wc-palette-background-surface); --_fg: var(--wc-palette-text-primary); }
+
+.icon { display: inline-flex; }
+.icon svg { width: 20px; height: 20px; }
+.chevron { display: inline-flex; color: currentColor; }
+.chevron svg { width: 16px; height: 16px; }
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 var(--wc-spacing-1);
+  border-radius: var(--wc-shape-radius-full);
+}
+.alert { background: var(--wc-palette-error-main); color: var(--wc-palette-text-inverse); }
+.total { background: var(--wc-palette-background-muted); color: var(--wc-palette-text-secondary); }

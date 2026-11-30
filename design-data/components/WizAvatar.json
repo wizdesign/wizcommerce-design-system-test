@@ -1,0 +1,353 @@
+{
+ "name": "WizAvatar",
+ "id": "720:27",
+ "page": "Avatar",
+ "count": 28,
+ "props": {
+  "Initials#60016:285": {
+   "type": "TEXT",
+   "def": "TT"
+  },
+  "Size": {
+   "type": "VARIANT",
+   "def": "md",
+   "opts": [
+    "sm",
+    "md",
+    "lg",
+    "xs"
+   ]
+  },
+  "Type": {
+   "type": "VARIANT",
+   "def": "initials",
+   "opts": [
+    "initials",
+    "icon",
+    "image"
+   ]
+  },
+  "Color": {
+   "type": "VARIANT",
+   "def": "Green",
+   "opts": [
+    "Neutral",
+    "Red",
+    "Yellow",
+    "Purple",
+    "Blue",
+    "Green"
+   ]
+  }
+ },
+ "defaultVariant": "Size=md, Type=initials, Color=Green",
+ "default": {
+  "t": "COMPONENT",
+  "n": "Size=md, Type=initials, Color=Green",
+  "w": 36,
+  "h": 36,
+  "al": "H 0 0 0 0 0 CENTER CENTER FIXED FIXED",
+  "sz": "FF",
+  "r": 999,
+  "rv": "shape/radius/full",
+  "fill": [
+   "palette/success/bg"
+  ],
+  "c": [
+   {
+    "t": "TEXT",
+    "n": "Initials",
+    "h": 18,
+    "sz": "HH",
+    "fill": [
+     "palette/success/dark"
+    ],
+    "txt": "TT",
+    "ts": "Text/XS/Medium"
+   }
+  ]
+ },
+ "variantDiffs": {
+  "Size=md, Type=icon, Color=Neutral": {
+   ".fill": "palette/background/canvas",
+   "/Initials.t": "∅",
+   "/Initials.h": "∅",
+   "/Initials.sz": "∅",
+   "/Initials.fill": "∅",
+   "/Initials.txt": "∅",
+   "/Initials.ts": "∅",
+   ".stroke": "palette/border/strong",
+   ".sw": 1,
+   "/user.t": "INSTANCE",
+   "/user.w": 20,
+   "/user.h": 20,
+   "/user.sz": "FF",
+   "/user.main": "user",
+   "/user/Vector.t": "VECTOR",
+   "/user/Vector.w": 10,
+   "/user/Vector.h": 5,
+   "/user/Vector.sz": "FF",
+   "/user/Vector.stroke": "palette/icon/primary",
+   "/user/Vector.sw": 1.5,
+   "/user/Vector.sa": "CENTER"
+  },
+  "Size=xs, Type=initials, Color=Green": {
+   ".w": 20,
+   ".h": 20,
+   "/Initials.h": 16,
+   "/Initials.ts": "Text/2XS/Medium"
+  },
+  "Size=xs, Type=icon, Color=Neutral": {
+   ".w": 20,
+   ".h": 20,
+   ".fill": "palette/background/canvas",
+   "/Initials.t": "∅",
+   "/Initials.h": "∅",
+   "/Initials.sz": "∅",
+   "/Initials.fill": "∅",
+   "/Initials.txt": "∅",
+   "/Initials.ts": "∅",
+   ".stroke": "palette/border/strong",
+   ".sw": 1,
+   "/user.t": "INSTANCE",
+   "/user.w": 16,
+   "/user.h": 16,
+   "/user.sz": "FF",
+   "/user.main": "user",
+   "/user/Vector.t": "VECTOR",
+   "/user/Vector.w": 8,
+   "/user/Vector.h": 4,
+   "/user/Vector.sz": "FF",
+   "/user/Vector.stroke": "palette/icon/primary",
+   "/user/Vector.sw": 1.5,
+   "/user/Vector.sa": "CENTER"
+  },
+  "Size=sm, Type=initials, Color=Green": {
+   ".w": 28,
+   ".h": 28,
+   "/Initials.h": 16,
+   "/Initials.ts": "Text/2XS/Medium"
+  },
+  "Size=sm, Type=icon, Color=Neutral": {
+   ".w": 28,
+   ".h": 28,
+   ".fill": "palette/background/canvas",
+   "/Initials.t": "∅",
+   "/Initials.h": "∅",
+   "/Initials.sz": "∅",
+   "/Initials.fill": "∅",
+   "/Initials.txt": "∅",
+   "/Initials.ts": "∅",
+   ".stroke": "palette/border/strong",
+   ".sw": 1,
+   "/user.t": "INSTANCE",
+   "/user.w": 16,
+   "/user.h": 16,
+   "/user.sz": "FF",
+   "/user.main": "user",
+   "/user/Vector.t": "VECTOR",
+   "/user/Vector.w": 8,
+   "/user/Vector.h": 4,
+   "/user/Vector.sz": "FF",
+   "/user/Vector.stroke": "palette/icon/primary",
+   "/user/Vector.sw": 1.5,
+   "/user/Vector.sa": "CENTER"
+  },
+  "Size=lg, Type=initials, Color=Green": {
+   ".w": 44,
+   ".h": 44,
+   "/Initials.h": 20,
+   "/Initials.ts": "Text/SM/Medium"
+  },
+  "Size=lg, Type=icon, Color=Neutral": {
+   ".w": 44,
+   ".h": 44,
+   ".fill": "palette/background/canvas",
+   "/Initials.t": "∅",
+   "/Initials.h": "∅",
+   "/Initials.sz": "∅",
+   "/Initials.fill": "∅",
+   "/Initials.txt": "∅",
+   "/Initials.ts": "∅",
+   ".stroke": "palette/border/strong",
+   ".sw": 1,
+   "/user.t": "INSTANCE",
+   "/user.w": 24,
+   "/user.h": 24,
+   "/user.sz": "FF",
+   "/user.main": "user",
+   "/user/Vector.t": "VECTOR",
+   "/user/Vector.w": 12,
+   "/user/Vector.h": 6,
+   "/user/Vector.sz": "FF",
+   "/user/Vector.stroke": "palette/icon/primary",
+   "/user/Vector.sw": 1.5,
+   "/user/Vector.sa": "CENTER"
+  },
+  "Size=xs, Type=initials, Color=Red": {
+   ".w": 20,
+   ".h": 20,
+   ".fill": "palette/error/bg",
+   "/Initials.h": 16,
+   "/Initials.fill": "palette/error/dark",
+   "/Initials.ts": "Text/2XS/Medium"
+  },
+  "Size=sm, Type=initials, Color=Red": {
+   ".w": 28,
+   ".h": 28,
+   ".fill": "palette/error/bg",
+   "/Initials.h": 16,
+   "/Initials.fill": "palette/error/dark",
+   "/Initials.ts": "Text/2XS/Medium"
+  },
+  "Size=md, Type=initials, Color=Red": {
+   ".fill": "palette/error/bg",
+   "/Initials.fill": "palette/error/dark"
+  },
+  "Size=lg, Type=initials, Color=Red": {
+   ".w": 44,
+   ".h": 44,
+   ".fill": "palette/error/bg",
+   "/Initials.h": 20,
+   "/Initials.fill": "palette/error/dark",
+   "/Initials.ts": "Text/SM/Medium"
+  },
+  "Size=xs, Type=initials, Color=Yellow": {
+   ".w": 20,
+   ".h": 20,
+   ".fill": "palette/warning/bg",
+   "/Initials.h": 16,
+   "/Initials.fill": "palette/warning/dark",
+   "/Initials.ts": "Text/2XS/Medium"
+  },
+  "Size=sm, Type=initials, Color=Yellow": {
+   ".w": 28,
+   ".h": 28,
+   ".fill": "palette/warning/bg",
+   "/Initials.h": 16,
+   "/Initials.fill": "palette/warning/dark",
+   "/Initials.ts": "Text/2XS/Medium"
+  },
+  "Size=md, Type=initials, Color=Yellow": {
+   ".fill": "palette/warning/bg",
+   "/Initials.fill": "palette/warning/dark"
+  },
+  "Size=lg, Type=initials, Color=Yellow": {
+   ".w": 44,
+   ".h": 44,
+   ".fill": "palette/warning/bg",
+   "/Initials.h": 20,
+   "/Initials.fill": "palette/warning/dark",
+   "/Initials.ts": "Text/SM/Medium"
+  },
+  "Size=xs, Type=initials, Color=Purple": {
+   ".w": 20,
+   ".h": 20,
+   ".fill": "palette/secondary/bg",
+   "/Initials.h": 16,
+   "/Initials.fill": "palette/secondary/dark",
+   "/Initials.ts": "Text/2XS/Medium"
+  },
+  "Size=sm, Type=initials, Color=Purple": {
+   ".w": 28,
+   ".h": 28,
+   ".fill": "palette/secondary/bg",
+   "/Initials.h": 16,
+   "/Initials.fill": "palette/secondary/dark",
+   "/Initials.ts": "Text/2XS/Medium"
+  },
+  "Size=md, Type=initials, Color=Purple": {
+   ".fill": "palette/secondary/bg",
+   "/Initials.fill": "palette/secondary/dark"
+  },
+  "Size=lg, Type=initials, Color=Purple": {
+   ".w": 44,
+   ".h": 44,
+   ".fill": "palette/secondary/bg",
+   "/Initials.h": 20,
+   "/Initials.fill": "palette/secondary/dark",
+   "/Initials.ts": "Text/SM/Medium"
+  },
+  "Size=xs, Type=initials, Color=Blue": {
+   ".w": 20,
+   ".h": 20,
+   ".fill": "palette/info/bg",
+   "/Initials.h": 16,
+   "/Initials.fill": "palette/info/dark",
+   "/Initials.ts": "Text/2XS/Medium"
+  },
+  "Size=sm, Type=initials, Color=Blue": {
+   ".w": 28,
+   ".h": 28,
+   ".fill": "palette/info/bg",
+   "/Initials.h": 16,
+   "/Initials.fill": "palette/info/dark",
+   "/Initials.ts": "Text/2XS/Medium"
+  },
+  "Size=md, Type=initials, Color=Blue": {
+   ".fill": "palette/info/bg",
+   "/Initials.fill": "palette/info/dark"
+  },
+  "Size=lg, Type=initials, Color=Blue": {
+   ".w": 44,
+   ".h": 44,
+   ".fill": "palette/info/bg",
+   "/Initials.h": 20,
+   "/Initials.fill": "palette/info/dark",
+   "/Initials.ts": "Text/SM/Medium"
+  },
+  "Size=xs, Type=image, Color=Neutral": {
+   ".w": 20,
+   ".h": 20,
+   ".fill": "IMAGE",
+   "/Initials.t": "∅",
+   "/Initials.h": "∅",
+   "/Initials.sz": "∅",
+   "/Initials.fill": "∅",
+   "/Initials.txt": "∅",
+   "/Initials.ts": "∅",
+   ".stroke": "palette/border/hairline",
+   ".sw": 1
+  },
+  "Size=sm, Type=image, Color=Neutral": {
+   ".w": 28,
+   ".h": 28,
+   ".fill": "IMAGE",
+   "/Initials.t": "∅",
+   "/Initials.h": "∅",
+   "/Initials.sz": "∅",
+   "/Initials.fill": "∅",
+   "/Initials.txt": "∅",
+   "/Initials.ts": "∅",
+   ".stroke": "palette/border/hairline",
+   ".sw": 1
+  },
+  "Size=md, Type=image, Color=Neutral": {
+   ".fill": "IMAGE",
+   "/Initials.t": "∅",
+   "/Initials.h": "∅",
+   "/Initials.sz": "∅",
+   "/Initials.fill": "∅",
+   "/Initials.txt": "∅",
+   "/Initials.ts": "∅",
+   ".stroke": "palette/border/hairline",
+   ".sw": 1
+  },
+  "Size=lg, Type=image, Color=Neutral": {
+   ".w": 44,
+   ".h": 44,
+   ".fill": "IMAGE",
+   "/Initials.t": "∅",
+   "/Initials.h": "∅",
+   "/Initials.sz": "∅",
+   "/Initials.fill": "∅",
+   "/Initials.txt": "∅",
+   "/Initials.ts": "∅",
+   ".stroke": "palette/border/hairline",
+   ".sw": 1
+  }
+ },
+ "snippets": [
+  "// Proposed API — confirm package and props with FE\nimport { WizAvatar } from \"@wizcommerce/ui\";\n\nexport function OrderAssignees({ owner, reviewer }) {\n  return (\n    <div className=\"assignees\">\n      {/* Initials: shows \"TT\" */}\n      <WizAvatar name=\"Tanya Thomas\" size=\"md\" color=\"green\" />\n\n      {/* Image: always pass alt */}\n      <WizAvatar src={owner.photoUrl} alt={owner.name} size=\"md\" />\n\n      {/* No name or photo: falls back to the user icon */}\n      <WizAvatar size=\"sm\" aria-label=\"Unassigned\" />\n    </div>\n  );\n}"
+ ]
+}

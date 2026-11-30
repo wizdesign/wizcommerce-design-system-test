@@ -1,0 +1,47 @@
+/* WizSwitch — Figma 892:9. Off knob uses palette/border/strong as a fill (as in Figma). */
+.root {
+  --_bg: transparent;
+  --_border: var(--wc-palette-border-default);
+  --_bw: 1px;
+  --_knob: var(--wc-palette-border-strong);
+  --_w: 44px;
+  --_h: 24px;
+  --_k: 20px;
+  all: unset;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--_w);
+  height: var(--_h);
+  padding: 2px;
+  border-radius: var(--wc-shape-radius-full);
+  background: var(--_bg);
+  box-shadow: inset 0 0 0 var(--_bw) var(--_border);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--wc-duration-fast) var(--wc-easing-standard);
+}
+.sm { --_w: 32px; --_h: 16px; --_k: 12px; }
+.on { --_bg: var(--wc-palette-success-main); --_bw: 0px; --_knob: var(--wc-palette-background-surface); }
+.knob {
+  position: relative;
+  width: var(--_k);
+  height: var(--_k);
+  border-radius: var(--wc-shape-radius-full);
+  background: var(--_knob);
+  transition: transform var(--wc-duration-fast) var(--wc-easing-standard);
+}
+.on .knob { transform: translateX(calc(var(--_w) - var(--_k) - 4px)); }
+.knob::before { content: ""; position: absolute; inset: -4px; border-radius: var(--wc-shape-radius-full); z-index: -1; }
+.root { isolation: isolate; }
+@media (hover: hover) {
+  .root:hover:not(:disabled) .knob::before { background: var(--wc-palette-background-hover); }
+  .root:hover:not(:disabled):not(.on) { --_border: var(--wc-palette-border-bold); }
+}
+.root:active:not(:disabled) .knob::before { background: var(--wc-palette-background-selected); }
+.root:focus-visible { --_border: var(--wc-palette-border-focus); --_bw: 2px; }
+.root:disabled { cursor: not-allowed; }
+.root.on:disabled { --_bg: var(--wc-palette-background-disabled); }
+.root:not(.on):disabled { --_knob: var(--wc-palette-background-disabled); --_border: var(--wc-palette-border-disabled); }

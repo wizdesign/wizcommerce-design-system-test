@@ -1,0 +1,75 @@
+{
+ "name": "WizTooltip",
+ "id": "58133:2922",
+ "page": "Tooltip",
+ "count": 3,
+ "props": {
+  "Text#60016:1051": {
+   "type": "TEXT",
+   "def": "This is a tooltip"
+  },
+  "Size": {
+   "type": "VARIANT",
+   "def": "sm",
+   "opts": [
+    "sm",
+    "md",
+    "lg"
+   ]
+  }
+ },
+ "defaultVariant": "Size=sm",
+ "default": {
+  "t": "COMPONENT",
+  "n": "Size=sm",
+  "w": 104,
+  "h": 26,
+  "al": "H 4 8 4 8 0 CENTER CENTER AUTO AUTO",
+  "alv": "paddingTop=spacing/1,paddingRight=spacing/2,paddingBottom=spacing/1,paddingLeft=spacing/2,itemSpacing=spacing/0",
+  "sz": "HH",
+  "r": 4,
+  "rv": "shape/radius/sm",
+  "fill": [
+   "palette/background/bold"
+  ],
+  "stroke": [
+   "palette/border/bold"
+  ],
+  "sw": 1,
+  "c": [
+   {
+    "t": "TEXT",
+    "n": "Text",
+    "h": 18,
+    "sz": "HH",
+    "fill": [
+     "palette/text/inverse"
+    ],
+    "txt": "This is a tooltip",
+    "ts": "Text/XS/Medium"
+   }
+  ]
+ },
+ "variantDiffs": {
+  "Size=md": {
+   ".w": 122,
+   ".h": 36,
+   ".al": "H 8 12 8 12 0 CENTER CENTER AUTO AUTO",
+   ".alv": "paddingTop=spacing/2,paddingRight=spacing/3,paddingBottom=spacing/2,paddingLeft=spacing/3,itemSpacing=spacing/0",
+   "/Text.h": 20,
+   "/Text.ts": "Text/SM/Medium"
+  },
+  "Size=lg": {
+   ".w": 142,
+   ".h": 40,
+   ".al": "H 8 16 8 16 0 CENTER CENTER FIXED AUTO",
+   ".alv": "paddingTop=spacing/2,paddingRight=spacing/4,paddingBottom=spacing/2,paddingLeft=spacing/4,itemSpacing=spacing/0",
+   ".sz": "FH",
+   "/Text.h": 24,
+   "/Text.ts": "Text/MD/Medium"
+  }
+ },
+ "snippets": [
+  "// Proposed API — confirm package and props with FE\nimport { WizButton, WizTooltip } from \"@wizcommerce/ui\";\nimport { PlusIcon } from \"@wizcommerce/icons\";\n\n// Renders role=\"tooltip\". Describes: aria-describedby. Names: aria-labelledby.\nexport function ProductRow({ sku, onAdd }) {\n  return (\n    <div className=\"product-row\">\n      {/* Truncated value: the tooltip describes the full SKU */}\n      <WizTooltip content={sku} size=\"md\" delay={500}>\n        <span className=\"sku\" tabIndex={0}>\n          {sku}\n        </span>\n      </WizTooltip>\n\n      {/* Icon-only button: the tooltip is its accessible name */}\n      <WizTooltip content=\"Add product\" size=\"sm\" delay={500} asLabel>\n        <WizButton\n          variant=\"black\"\n          size=\"sm\"\n          iconOnly\n          onClick={onAdd}\n        >\n          <PlusIcon aria-hidden=\"true\" />\n        </WizButton>\n      </WizTooltip>\n    </div>\n  );\n}"
+ ]
+}

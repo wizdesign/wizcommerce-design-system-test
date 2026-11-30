@@ -1,0 +1,656 @@
+{
+ "name": "WizImage",
+ "id": "1103:80",
+ "page": "Image",
+ "count": 162,
+ "props": {
+  "Empty#60530:14": {
+   "type": "BOOLEAN",
+   "def": false
+  },
+  "Border#60530:177": {
+   "type": "BOOLEAN",
+   "def": false
+  },
+  "Type": {
+   "type": "VARIANT",
+   "def": "Thumbnail",
+   "opts": [
+    "Row",
+    "Thumbnail",
+    "Category Card",
+    "Card",
+    "WizPilot Card",
+    "Main"
+   ]
+  },
+  "Product": {
+   "type": "VARIANT",
+   "def": "Lighting-1",
+   "opts": [
+    "Lighting-1",
+    "Lighting-2",
+    "Lighting-3",
+    "Fashion-1",
+    "Fashion-2",
+    "Fashion-3",
+    "Electronics-1",
+    "Electronics-2",
+    "Electronics-3",
+    "Beauty-1",
+    "Beauty-2",
+    "Beauty-3",
+    "Decor-1",
+    "Decor-2",
+    "Decor-3",
+    "Kitchen-1",
+    "Kitchen-2",
+    "Kitchen-3",
+    "Furniture-1",
+    "Furniture-2",
+    "Footwear-1",
+    "Footwear-2",
+    "Stationery-1",
+    "Stationery-2",
+    "Tools-1",
+    "Tools-2",
+    "Logo"
+   ]
+  }
+ },
+ "defaultVariant": "Type=Thumbnail, Product=Lighting-1",
+ "default": {
+  "t": "COMPONENT",
+  "n": "Type=Thumbnail, Product=Lighting-1",
+  "w": 56,
+  "h": 56,
+  "sz": "FF",
+  "fill": [
+   "palette/background/muted",
+   "IMAGE"
+  ],
+  "c": [
+   {
+    "t": "FRAME",
+    "n": "empty-state",
+    "hidden": true
+   },
+   {
+    "t": "RECTANGLE",
+    "n": "border",
+    "hidden": true
+   }
+  ]
+ },
+ "variantDiffs": {
+  "Type=Row, Product=Lighting-2": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Lighting-1": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Lighting-3": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Fashion-1": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Fashion-2": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Fashion-3": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Electronics-1": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Electronics-2": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Electronics-3": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Beauty-1": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Beauty-2": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Beauty-3": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Decor-1": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Decor-2": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Decor-3": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Kitchen-1": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Kitchen-2": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Kitchen-3": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Furniture-1": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Furniture-2": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Footwear-1": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Footwear-2": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Stationery-1": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Stationery-2": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Tools-1": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Tools-2": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Row, Product=Logo": {
+   ".w": 88,
+   ".h": 88
+  },
+  "Type=Thumbnail, Product=Lighting-2": {},
+  "Type=Thumbnail, Product=Lighting-3": {},
+  "Type=Thumbnail, Product=Fashion-1": {},
+  "Type=Thumbnail, Product=Fashion-2": {},
+  "Type=Thumbnail, Product=Fashion-3": {},
+  "Type=Thumbnail, Product=Electronics-1": {},
+  "Type=Thumbnail, Product=Electronics-2": {},
+  "Type=Thumbnail, Product=Electronics-3": {},
+  "Type=Thumbnail, Product=Beauty-1": {},
+  "Type=Thumbnail, Product=Beauty-2": {},
+  "Type=Thumbnail, Product=Beauty-3": {},
+  "Type=Thumbnail, Product=Decor-1": {},
+  "Type=Thumbnail, Product=Decor-2": {},
+  "Type=Thumbnail, Product=Decor-3": {},
+  "Type=Thumbnail, Product=Kitchen-1": {},
+  "Type=Thumbnail, Product=Kitchen-2": {},
+  "Type=Thumbnail, Product=Kitchen-3": {},
+  "Type=Thumbnail, Product=Furniture-1": {},
+  "Type=Thumbnail, Product=Furniture-2": {},
+  "Type=Thumbnail, Product=Footwear-1": {},
+  "Type=Thumbnail, Product=Footwear-2": {},
+  "Type=Thumbnail, Product=Stationery-1": {},
+  "Type=Thumbnail, Product=Stationery-2": {},
+  "Type=Thumbnail, Product=Tools-1": {},
+  "Type=Thumbnail, Product=Tools-2": {},
+  "Type=Thumbnail, Product=Logo": {},
+  "Type=Category Card, Product=Lighting-2": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Lighting-1": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Lighting-3": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Fashion-1": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Fashion-2": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Fashion-3": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Electronics-1": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Electronics-2": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Electronics-3": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Beauty-1": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Beauty-2": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Beauty-3": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Decor-1": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Decor-2": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Decor-3": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Kitchen-1": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Kitchen-2": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Kitchen-3": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Furniture-1": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Furniture-2": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Footwear-1": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Footwear-2": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Stationery-1": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Stationery-2": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Tools-1": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Tools-2": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Category Card, Product=Logo": {
+   ".w": 168,
+   ".h": 140
+  },
+  "Type=Card, Product=Lighting-2": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Lighting-1": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Lighting-3": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Fashion-1": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Fashion-2": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Fashion-3": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Electronics-1": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Electronics-2": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Electronics-3": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Beauty-1": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Beauty-2": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Beauty-3": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Decor-1": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Decor-2": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Decor-3": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Kitchen-1": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Kitchen-2": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Kitchen-3": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Furniture-1": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Furniture-2": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Footwear-1": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Footwear-2": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Stationery-1": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Stationery-2": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Tools-1": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Tools-2": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=Card, Product=Logo": {
+   ".w": 288,
+   ".h": 240
+  },
+  "Type=WizPilot Card, Product=Lighting-2": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Lighting-1": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Lighting-3": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Fashion-1": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Fashion-2": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Fashion-3": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Electronics-1": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Electronics-2": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Electronics-3": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Beauty-1": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Beauty-2": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Beauty-3": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Decor-1": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Decor-2": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Decor-3": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Kitchen-1": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Kitchen-2": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Kitchen-3": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Furniture-1": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Furniture-2": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Footwear-1": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Footwear-2": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Stationery-1": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Stationery-2": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Tools-1": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Tools-2": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=WizPilot Card, Product=Logo": {
+   ".w": 312,
+   ".h": 168
+  },
+  "Type=Main, Product=Lighting-2": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Lighting-1": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Lighting-3": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Fashion-1": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Fashion-2": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Fashion-3": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Electronics-1": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Electronics-2": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Electronics-3": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Beauty-1": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Beauty-2": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Beauty-3": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Decor-1": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Decor-2": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Decor-3": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Kitchen-1": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Kitchen-2": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Kitchen-3": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Furniture-1": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Furniture-2": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Footwear-1": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Footwear-2": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Stationery-1": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Stationery-2": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Tools-1": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Tools-2": {
+   ".w": 672,
+   ".h": 504
+  },
+  "Type=Main, Product=Logo": {
+   ".w": 672,
+   ".h": 504
+  }
+ },
+ "snippets": [
+  "// Proposed API — confirm package and props with FE\nimport { WizImage } from \"@wizcommerce/ui\";\n\nexport function ProductRowImage({ product }) {\n  return (\n    <WizImage\n      type=\"row\"\n      src={product.imageUrl}\n      alt={product.name}\n      fit=\"cover\"\n      loading=\"lazy\"\n      bordered\n    />\n  );\n}"
+ ]
+}

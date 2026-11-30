@@ -1,0 +1,118 @@
+{
+ "name": "WizSizePill",
+ "id": "1017:6",
+ "page": "Size Pill",
+ "count": 7,
+ "props": {
+  "Label#60016:980": {
+   "type": "TEXT",
+   "def": "23′ × 23′"
+  },
+  "State": {
+   "type": "VARIANT",
+   "def": "Default",
+   "opts": [
+    "Default",
+    "Selected",
+    "Hover",
+    "Pressed",
+    "Focus",
+    "Disabled",
+    "Unavailable"
+   ]
+  }
+ },
+ "defaultVariant": "State=Default",
+ "default": {
+  "t": "COMPONENT",
+  "n": "State=Default",
+  "w": 84,
+  "h": 36,
+  "al": "H 8 16 8 16 0 CENTER CENTER AUTO AUTO",
+  "alv": "paddingTop=spacing/2,paddingRight=spacing/4,paddingBottom=spacing/2,paddingLeft=spacing/4",
+  "sz": "HH",
+  "r": 8,
+  "rv": "shape/radius/md",
+  "fill": [
+   "palette/background/surface"
+  ],
+  "stroke": [
+   "palette/border/strong"
+  ],
+  "sw": 1,
+  "c": [
+   {
+    "t": "TEXT",
+    "n": "Label",
+    "h": 20,
+    "sz": "HH",
+    "fill": [
+     "palette/text/primary"
+    ],
+    "txt": "23′ × 23′",
+    "ts": "Text/SM/Regular"
+   }
+  ]
+ },
+ "defaultWithHidden": {
+  "t": "COMPONENT",
+  "n": "State=Default",
+  "w": 84,
+  "h": 36,
+  "al": "H 8 16 8 16 0 CENTER CENTER AUTO AUTO",
+  "alv": "paddingTop=spacing/2,paddingRight=spacing/4,paddingBottom=spacing/2,paddingLeft=spacing/4",
+  "sz": "HH",
+  "r": 8,
+  "rv": "shape/radius/md",
+  "fill": [
+   "palette/background/surface"
+  ],
+  "stroke": [
+   "palette/border/strong"
+  ],
+  "sw": 1,
+  "c": [
+   {
+    "t": "TEXT",
+    "n": "Label",
+    "h": 20,
+    "sz": "HH",
+    "fill": [
+     "palette/text/primary"
+    ],
+    "txt": "23′ × 23′",
+    "ts": "Text/SM/Regular"
+   }
+  ]
+ },
+ "variantDiffs": {
+  "State=Hover": {
+   ".fill": "palette/background/hover",
+   ".stroke": "palette/border/bold"
+  },
+  "State=Pressed": {
+   ".fill": "palette/background/selected",
+   ".stroke": "palette/border/bold"
+  },
+  "State=Focus": {
+   ".stroke": "palette/border/focus",
+   ".sw": 2
+  },
+  "State=Selected": {
+   ".stroke": "palette/border/bold",
+   ".sw": 2
+  },
+  "State=Disabled": {
+   ".fill": "palette/background/disabled",
+   ".stroke": "palette/border/disabled",
+   "/Label.fill": "palette/text/disabled"
+  },
+  "State=Unavailable": {
+   ".stroke": "palette/border/default",
+   "/Label.fill": "palette/text/disabled"
+  }
+ },
+ "snippets": [
+  "// Proposed API — confirm package and props with FE\nimport { useState } from \"react\";\nimport { WizSizePill } from \"@wizcommerce/ui\";\n\nconst sizes = [\n  { label: \"5′ × 8′\" },\n  { label: \"8′ × 10′\" },\n  { label: \"9′ × 12′\", unavailable: true },\n  { label: \"23′ × 23′\" },\n];\n\nexport function SizePicker() {\n  const [size, setSize] = useState(sizes[0].label);\n\n  // Hover, pressed and focus come from CSS (:hover, :active, :focus-visible)\n  return (\n    <div role=\"radiogroup\" aria-label=\"Size\">\n      {sizes.map(({ label, unavailable }) => (\n        <WizSizePill\n          key={label}\n          label={label}\n          selected={size === label}\n          unavailable={unavailable} // aria-disabled + \"sold out\" text\n          onSelect={() => setSize(label)}\n        />\n      ))}\n    </div>\n  );\n}"
+ ]
+}

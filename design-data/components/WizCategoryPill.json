@@ -1,0 +1,317 @@
+{
+ "name": "WizCategoryPill",
+ "id": "697:33",
+ "page": "Selector (Filters)",
+ "count": 24,
+ "props": {
+  "Cross Button#55832:27": {
+   "type": "BOOLEAN",
+   "def": false
+  },
+  "Label#60016:877": {
+   "type": "TEXT",
+   "def": "Bath Vanity Light"
+  },
+  "Count#60550:10": {
+   "type": "TEXT",
+   "def": "(30,269)"
+  },
+  "Show count#60550:19": {
+   "type": "BOOLEAN",
+   "def": false
+  },
+  "State": {
+   "type": "VARIANT",
+   "def": "Default",
+   "opts": [
+    "Default",
+    "Hover",
+    "Selected",
+    "Pressed",
+    "Focus",
+    "Disabled"
+   ]
+  },
+  "Shape": {
+   "type": "VARIANT",
+   "def": "Round",
+   "opts": [
+    "Round",
+    "Square"
+   ]
+  },
+  "Color": {
+   "type": "VARIANT",
+   "def": "White",
+   "opts": [
+    "White",
+    "Black"
+   ]
+  }
+ },
+ "defaultVariant": "State=Default, Shape=Round, Color=White",
+ "default": {
+  "t": "COMPONENT",
+  "n": "State=Default, Shape=Round, Color=White",
+  "w": 119,
+  "h": 32,
+  "al": "H 4 12 4 12 0 MIN CENTER AUTO FIXED",
+  "alv": "paddingTop=spacing/1,paddingRight=spacing/3,paddingBottom=spacing/1,paddingLeft=spacing/3",
+  "sz": "HF",
+  "r": 20,
+  "fill": [
+   "palette/background/surface"
+  ],
+  "stroke": [
+   "palette/border/default"
+  ],
+  "sw": 1,
+  "c": [
+   {
+    "t": "TEXT",
+    "n": "Label",
+    "h": 18,
+    "sz": "HH",
+    "fill": [
+     "palette/text/primary"
+    ],
+    "txt": "Bath Vanity Light",
+    "ts": "Text/XS/Regular"
+   },
+   {
+    "t": "FRAME",
+    "n": "count",
+    "hidden": true
+   },
+   {
+    "t": "FRAME",
+    "n": "remove",
+    "hidden": true
+   }
+  ]
+ },
+ "defaultWithHidden": {
+  "t": "COMPONENT",
+  "n": "State=Default, Shape=Round, Color=White",
+  "w": 119,
+  "h": 32,
+  "al": "H 4 12 4 12 0 MIN CENTER AUTO FIXED",
+  "alv": "paddingTop=spacing/1,paddingRight=spacing/3,paddingBottom=spacing/1,paddingLeft=spacing/3",
+  "sz": "HF",
+  "r": 20,
+  "fill": [
+   "palette/background/surface"
+  ],
+  "stroke": [
+   "palette/border/default"
+  ],
+  "sw": 1,
+  "c": [
+   {
+    "t": "TEXT",
+    "n": "Label",
+    "h": 18,
+    "sz": "HH",
+    "fill": [
+     "palette/text/primary"
+    ],
+    "txt": "Bath Vanity Light",
+    "ts": "Text/XS/Regular"
+   },
+   {
+    "t": "FRAME",
+    "n": "count",
+    "hidden": true,
+    "w": 49,
+    "h": 18,
+    "al": "H 0 0 0 4 0 MIN CENTER AUTO AUTO",
+    "alv": "paddingLeft=spacing/1",
+    "sz": "HH",
+    "c": [
+     {
+      "t": "TEXT",
+      "n": "Count",
+      "h": 18,
+      "sz": "HH",
+      "fill": [
+       "palette/text/secondary"
+      ],
+      "txt": "(30,269)",
+      "ts": "Text/XS/Regular"
+     }
+    ]
+   },
+   {
+    "t": "FRAME",
+    "n": "remove",
+    "hidden": true,
+    "w": 24,
+    "h": 24,
+    "al": "H 4 0 4 8 0 CENTER CENTER FIXED FIXED",
+    "alv": "paddingTop=spacing/1,paddingBottom=spacing/1,paddingLeft=spacing/2",
+    "sz": "FF",
+    "c": [
+     {
+      "t": "INSTANCE",
+      "n": "x",
+      "w": 16,
+      "h": 16,
+      "sz": "FF",
+      "main": "x",
+      "c": [
+       {
+        "t": "VECTOR",
+        "n": "Vector",
+        "w": 16,
+        "h": 16,
+        "sz": "FF"
+       },
+       {
+        "t": "VECTOR",
+        "n": "Vector",
+        "w": 8,
+        "h": 8,
+        "sz": "FF",
+        "stroke": [
+         "palette/icon/primary"
+        ],
+        "sw": 1.5,
+        "sa": "CENTER"
+       },
+       {
+        "t": "VECTOR",
+        "n": "Vector",
+        "w": 8,
+        "h": 8,
+        "sz": "FF",
+        "stroke": [
+         "palette/icon/primary"
+        ],
+        "sw": 1.5,
+        "sa": "CENTER"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "variantDiffs": {
+  "State=Hover, Shape=Round, Color=White": {
+   ".fill": "palette/background/canvas"
+  },
+  "State=Pressed, Shape=Round, Color=White": {
+   ".fill": "palette/background/muted",
+   ".stroke": "palette/border/bold"
+  },
+  "State=Focus, Shape=Round, Color=White": {
+   ".stroke": "palette/border/focus",
+   ".sw": 2
+  },
+  "State=Selected, Shape=Round, Color=White": {
+   ".w": 122,
+   ".al": "H 4 12 4 12 0 CENTER CENTER AUTO FIXED",
+   ".fill": "palette/background/selected",
+   ".stroke": "palette/border/strong",
+   "/Label.ts": "Text/XS/Medium"
+  },
+  "State=Disabled, Shape=Round, Color=White": {
+   ".fill": "palette/background/disabled",
+   ".stroke": "palette/border/disabled",
+   "/Label.fill": "palette/text/disabled"
+  },
+  "State=Default, Shape=Square, Color=White": {
+   ".r": "∅"
+  },
+  "State=Hover, Shape=Square, Color=White": {
+   ".r": "∅",
+   ".fill": "palette/background/canvas"
+  },
+  "State=Pressed, Shape=Square, Color=White": {
+   ".r": "∅",
+   ".fill": "palette/background/muted",
+   ".stroke": "palette/border/bold"
+  },
+  "State=Focus, Shape=Square, Color=White": {
+   ".r": "∅",
+   ".stroke": "palette/border/focus",
+   ".sw": 2
+  },
+  "State=Selected, Shape=Square, Color=White": {
+   ".w": 122,
+   ".al": "H 4 12 4 12 0 CENTER CENTER AUTO FIXED",
+   ".r": "∅",
+   ".fill": "palette/background/selected",
+   ".stroke": "palette/border/strong",
+   "/Label.ts": "Text/XS/Medium"
+  },
+  "State=Disabled, Shape=Square, Color=White": {
+   ".r": "∅",
+   ".fill": "palette/background/disabled",
+   ".stroke": "palette/border/disabled",
+   "/Label.fill": "palette/text/disabled"
+  },
+  "State=Default, Shape=Round, Color=Black": {},
+  "State=Hover, Shape=Round, Color=Black": {
+   ".fill": "palette/background/canvas"
+  },
+  "State=Pressed, Shape=Round, Color=Black": {
+   ".fill": "palette/background/muted",
+   ".stroke": "palette/border/bold"
+  },
+  "State=Focus, Shape=Round, Color=Black": {
+   ".stroke": "palette/border/focus",
+   ".sw": 2
+  },
+  "State=Selected, Shape=Round, Color=Black": {
+   ".w": 122,
+   ".al": "H 4 12 4 12 0 CENTER CENTER AUTO FIXED",
+   ".fill": "palette/background/bold",
+   ".stroke": "∅",
+   ".sw": "∅",
+   "/Label.fill": "palette/text/inverse",
+   "/Label.ts": "Text/XS/Medium"
+  },
+  "State=Disabled, Shape=Round, Color=Black": {
+   ".fill": "palette/background/disabled",
+   ".stroke": "palette/border/disabled",
+   "/Label.fill": "palette/text/disabled"
+  },
+  "State=Default, Shape=Square, Color=Black": {
+   ".r": "∅"
+  },
+  "State=Hover, Shape=Square, Color=Black": {
+   ".r": "∅",
+   ".fill": "palette/background/canvas"
+  },
+  "State=Pressed, Shape=Square, Color=Black": {
+   ".r": "∅",
+   ".fill": "palette/background/muted",
+   ".stroke": "palette/border/bold"
+  },
+  "State=Focus, Shape=Square, Color=Black": {
+   ".r": "∅",
+   ".stroke": "palette/border/focus",
+   ".sw": 2
+  },
+  "State=Selected, Shape=Square, Color=Black": {
+   ".w": 122,
+   ".al": "H 4 12 4 12 0 CENTER CENTER AUTO FIXED",
+   ".r": "∅",
+   ".fill": "palette/background/bold",
+   ".stroke": "∅",
+   ".sw": "∅",
+   "/Label.fill": "palette/text/inverse",
+   "/Label.ts": "Text/XS/Medium"
+  },
+  "State=Disabled, Shape=Square, Color=Black": {
+   ".r": "∅",
+   ".fill": "palette/background/disabled",
+   ".stroke": "palette/border/disabled",
+   "/Label.fill": "palette/text/disabled"
+  }
+ },
+ "snippets": [
+  "// Proposed API — confirm package and props with FE\nimport { useState } from \"react\";\nimport { WizCategoryPill } from \"@wizcommerce/ui\";\n\nconst CATEGORIES = [\n  { id: \"chandelier\", label: \"Chandelier\", count: 128 },\n  { id: \"pendant\", label: \"Pendant\", count: 96 },\n  { id: \"vanity\", label: \"Bath Vanity Light\", count: 30269 },\n  { id: \"outdoor\", label: \"Outdoor\", count: 0, disabled: true },\n];\n\nexport function CategoryFilters() {\n  const [selected, setSelected] = useState([\"vanity\"]);\n\n  const toggle = (id) =>\n    setSelected((ids) =>\n      ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]\n    );\n\n  // Hover, pressed and focus come from CSS (:hover, :active, :focus-visible)\n  return (\n    <div role=\"group\" aria-label=\"Categories\">\n      {CATEGORIES.map((category) => (\n        <WizCategoryPill\n          key={category.id}\n          label={category.label}\n          count={category.count}\n          shape=\"round\"\n          color=\"white\"\n          selected={selected.includes(category.id)}\n          disabled={category.disabled}\n          onClick={() => toggle(category.id)}\n          onRemove={() => toggle(category.id)}\n        />\n      ))}\n    </div>\n  );\n}"
+ ]
+}

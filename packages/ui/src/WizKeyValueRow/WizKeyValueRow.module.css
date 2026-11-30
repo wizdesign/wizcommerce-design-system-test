@@ -1,0 +1,10 @@
+/* WizKeyValueRow — Figma 60540:178228. Vertical padding is an unbound 8px in Figma; spacing/2 = 8px. */
+.root {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--wc-spacing-4);
+  padding: var(--wc-spacing-2) 0;
+  margin: 0;
+}
+.label { margin: 0; flex: none; color: var(--wc-palette-text-secondary); }
+.value { margin: 0; flex: 1 1 auto; min-width: 0; text-align: right; color: var(--wc-palette-text-primary); }

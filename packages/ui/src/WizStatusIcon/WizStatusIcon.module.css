@@ -1,0 +1,19 @@
+/* WizStatusIcon — Figma 59795:584232. Figma radius 8 is unbound; radius/full gives the same circle. */
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--wc-shape-radius-full);
+  color: var(--wc-palette-icon-inverse);
+}
+.success { background: var(--wc-palette-success-main); }
+.error { background: var(--wc-palette-error-main); }
+.loading { color: var(--wc-palette-primary-dark); }
+/* Figma track uses palette/tonal/pressed (missing from tokens) → palette/primary/bg until it exists. */
+.track { stroke: var(--wc-palette-primary-bg); }
+.spin { animation: spin var(--wc-duration-slowest) var(--wc-easing-linear) infinite; transform-origin: 50% 50%; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-iteration-count: 3; } }

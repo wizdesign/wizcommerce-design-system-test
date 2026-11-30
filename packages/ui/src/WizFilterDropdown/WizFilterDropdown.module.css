@@ -1,0 +1,53 @@
+/* WizFilterDropdown — Figma 53033:126393. sm vertical padding is an unbound 6px; round radius is unbound 20px. */
+.wrap { position: relative; display: inline-flex; }
+.root {
+  --_bg: var(--wc-palette-background-surface);
+  --_border: var(--wc-palette-border-default);
+  --_bw: 1px;
+  --_fg: var(--wc-palette-text-primary);
+  all: unset;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wc-spacing-2);
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 var(--wc-spacing-3) 0 var(--wc-spacing-4);
+  border-radius: var(--wc-shape-radius-xs);
+  background: var(--_bg);
+  box-shadow: inset 0 0 0 var(--_bw) var(--_border);
+  color: var(--_fg);
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.md { height: 40px; }
+.lg { height: 44px; }
+.round { border-radius: var(--wc-shape-radius-full); padding: 0 var(--wc-spacing-component-md) 0 var(--wc-spacing-3); }
+.root:focus-visible { --_border: var(--wc-palette-border-focus); --_bw: 2px; }
+@media (hover: hover) { .root:hover:not(:disabled) { --_bg: var(--wc-palette-background-muted); } }
+.root:active:not(:disabled), .open { --_bg: var(--wc-palette-background-muted); --_border: var(--wc-palette-border-bold); }
+.root:disabled { --_bg: var(--wc-palette-background-disabled); --_border: var(--wc-palette-border-disabled); --_fg: var(--wc-palette-text-disabled); cursor: not-allowed; }
+.dot { width: 6px; height: 6px; flex: none; border-radius: var(--wc-shape-radius-full); background: var(--wc-palette-primary-dark); }
+.chevron { display: inline-flex; color: var(--wc-palette-icon-primary); transition: transform var(--wc-duration-fast) var(--wc-easing-standard); }
+.root:disabled .chevron { color: var(--wc-palette-icon-disabled); }
+.chevron svg { width: 18px; height: 18px; }
+.open .chevron { transform: rotate(180deg); }
+/* Option list: not drawn in Figma — built from tokens only, flagged in REPORT.md */
+.menu {
+  position: absolute;
+  z-index: 1000;
+  top: calc(100% + var(--wc-spacing-1));
+  left: 0;
+  min-width: 100%;
+  margin: 0;
+  padding: var(--wc-spacing-1);
+  list-style: none;
+  border: 1px solid var(--wc-palette-border-hairline);
+  border-radius: var(--wc-shape-radius-sm);
+  background: var(--wc-palette-background-surface);
+  box-shadow: var(--wc-elevation-3);
+}
+.option { padding: var(--wc-spacing-2) var(--wc-spacing-3); border-radius: var(--wc-shape-radius-xs); color: var(--wc-palette-text-primary); cursor: pointer; white-space: nowrap; }
+.option[aria-selected="true"] { background: var(--wc-palette-background-selected); }
+.active { background: var(--wc-palette-background-hover); }

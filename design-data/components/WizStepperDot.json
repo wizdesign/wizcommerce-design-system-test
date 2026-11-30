@@ -1,0 +1,128 @@
+{
+ "name": "WizStepperDot",
+ "id": "53579:577402",
+ "page": "Stepper Dot",
+ "count": 6,
+ "props": {
+  "State": {
+   "type": "VARIANT",
+   "def": "Upcoming",
+   "opts": [
+    "Active",
+    "Upcoming",
+    "Completed"
+   ]
+  },
+  "Color": {
+   "type": "VARIANT",
+   "def": "Success",
+   "opts": [
+    "Success",
+    "Brand"
+   ]
+  }
+ },
+ "defaultVariant": "State=Upcoming, Color=Success",
+ "default": {
+  "t": "COMPONENT",
+  "n": "State=Upcoming, Color=Success",
+  "w": 20,
+  "h": 20,
+  "al": "H 0 0 0 0 0 CENTER CENTER AUTO FIXED",
+  "sz": "HF",
+  "r": 999,
+  "rv": "shape/radius/full",
+  "fill": [
+   "palette/background/surface"
+  ],
+  "stroke": [
+   "palette/border/strong"
+  ],
+  "sw": 2,
+  "c": []
+ },
+ "defaultWithHidden": {
+  "t": "COMPONENT",
+  "n": "State=Upcoming, Color=Success",
+  "w": 20,
+  "h": 20,
+  "al": "H 0 0 0 0 0 CENTER CENTER AUTO FIXED",
+  "sz": "HF",
+  "r": 999,
+  "rv": "shape/radius/full",
+  "fill": [
+   "palette/background/surface"
+  ],
+  "stroke": [
+   "palette/border/strong"
+  ],
+  "sw": 2,
+  "c": []
+ },
+ "variantDiffs": {
+  "State=Active, Color=Success": {
+   ".al": "H 0 0 0 0 0 CENTER CENTER FIXED FIXED",
+   ".sz": "FF",
+   ".stroke": "palette/success/main",
+   ".sw": 3,
+   "/Inner Dot.t": "ELLIPSE",
+   "/Inner Dot.w": 10,
+   "/Inner Dot.h": 10,
+   "/Inner Dot.sz": "FF",
+   "/Inner Dot.fill": "palette/success/main"
+  },
+  "State=Completed, Color=Success": {
+   ".al": "H 0 0 0 0 0 CENTER CENTER FIXED FIXED",
+   ".sz": "FF",
+   ".fill": "palette/success/main",
+   ".stroke": "∅",
+   ".sw": "∅",
+   "/Check.t": "INSTANCE",
+   "/Check.w": 12,
+   "/Check.h": 12,
+   "/Check.sz": "FF",
+   "/Check.main": "check",
+   "/Check/Vector.t": "VECTOR",
+   "/Check/Vector.w": 8,
+   "/Check/Vector.h": 5,
+   "/Check/Vector.sz": "FF",
+   "/Check/Vector.stroke": "palette/icon/inverse",
+   "/Check/Vector.sw": 1.5,
+   "/Check/Vector.sa": "CENTER"
+  },
+  "State=Upcoming, Color=Brand": {},
+  "State=Active, Color=Brand": {
+   ".al": "H 0 0 0 0 0 CENTER CENTER FIXED FIXED",
+   ".sz": "FF",
+   ".stroke": "palette/primary/main",
+   ".sw": 3,
+   "/Inner Dot.t": "ELLIPSE",
+   "/Inner Dot.w": 10,
+   "/Inner Dot.h": 10,
+   "/Inner Dot.sz": "FF",
+   "/Inner Dot.fill": "palette/primary/main"
+  },
+  "State=Completed, Color=Brand": {
+   ".al": "H 0 0 0 0 0 CENTER CENTER FIXED FIXED",
+   ".sz": "FF",
+   ".fill": "palette/primary/main",
+   ".stroke": "∅",
+   ".sw": "∅",
+   "/Check.t": "INSTANCE",
+   "/Check.w": 12,
+   "/Check.h": 12,
+   "/Check.sz": "FF",
+   "/Check.main": "check",
+   "/Check/Vector.t": "VECTOR",
+   "/Check/Vector.w": 8,
+   "/Check/Vector.h": 5,
+   "/Check/Vector.sz": "FF",
+   "/Check/Vector.stroke": "palette/icon/inverse",
+   "/Check/Vector.sw": 1.5,
+   "/Check/Vector.sa": "CENTER"
+  }
+ },
+ "snippets": [
+  "// Proposed API — confirm package and props with FE\nimport { WizStepperDot } from \"@wizcommerce/ui\";\n\nconst STAGES = [\"Qualified\", \"Proposal\", \"Negotiation\", \"Closed won\"];\n\nexport function DealStages({ current = 1 }) {\n  return (\n    <ol className=\"deal-stages\" aria-label=\"Deal stage\">\n      {STAGES.map((label, i) => {\n        const status =\n          i < current ? \"completed\" : i === current ? \"active\" : \"upcoming\";\n        return (\n          <li key={label} aria-current={i === current ? \"step\" : undefined}>\n            <WizStepperDot status={status} tone=\"success\" aria-hidden=\"true\" />\n            <span>{label}</span>\n            {i < current && <span className=\"visually-hidden\">, completed</span>}\n          </li>\n        );\n      })}\n    </ol>\n  );\n}"
+ ]
+}

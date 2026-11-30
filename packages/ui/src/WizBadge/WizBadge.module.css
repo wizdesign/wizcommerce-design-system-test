@@ -1,0 +1,60 @@
+/* WizBadge — Figma 736:13 */
+.root {
+  --_bg: transparent;
+  --_fg: var(--wc-palette-text-primary);
+  --_dot: var(--_fg);
+  --_border: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wc-spacing-1);
+  box-sizing: border-box;
+  height: 24px;
+  padding: var(--wc-spacing-1) var(--wc-spacing-2);
+  border: 1px solid var(--_border);
+  border-radius: var(--wc-shape-radius-full);
+  background: var(--_bg);
+  color: var(--_fg);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.md { height: 32px; }
+.squared { border-radius: var(--wc-shape-radius-xs); }
+.inline { height: 16px; padding: 0; border: 0; border-radius: 0; background: none; }
+.inline.md { height: 18px; }
+
+.dot { width: 6px; height: 6px; flex: none; border-radius: var(--wc-shape-radius-full); background: var(--_dot); }
+.icon { display: inline-flex; flex: none; }
+.icon svg { width: 12px; height: 12px; }
+
+/* Filled: X/bg + X/dark */
+.filled.green, .indicator.green { --_bg: var(--wc-palette-success-bg); --_fg: var(--wc-palette-success-dark); }
+.filled.red, .indicator.red { --_bg: var(--wc-palette-error-bg); --_fg: var(--wc-palette-error-dark); }
+.filled.yellow, .indicator.yellow { --_bg: var(--wc-palette-warning-bg); --_fg: var(--wc-palette-warning-dark); }
+.filled.blue, .indicator.blue { --_bg: var(--wc-palette-info-bg); --_fg: var(--wc-palette-info-dark); }
+.filled.purple, .indicator.purple { --_bg: var(--wc-palette-secondary-bg); --_fg: var(--wc-palette-secondary-dark); }
+.filled.orange, .indicator.orange { --_bg: var(--wc-palette-primary-bg); --_fg: var(--wc-palette-primary-dark); }
+.filled.neutral { --_bg: var(--wc-palette-background-muted); --_border: var(--wc-palette-border-hairline); --_fg: var(--wc-palette-text-primary); --_icon: var(--wc-palette-icon-primary); }
+.indicator.neutral { --_bg: var(--wc-palette-background-muted); --_fg: var(--wc-palette-text-primary); --_icon: var(--wc-palette-icon-primary); }
+.filled.neutralInverse, .indicator.neutralInverse, .outlined.neutralInverse, .inline.neutralInverse {
+  --_bg: var(--wc-palette-background-bold-hover); --_fg: var(--wc-palette-text-inverse); --_icon: var(--wc-palette-icon-inverse);
+}
+
+/* Outlined + Inline: X/main border, X/text label */
+.outlined.green { --_border: var(--wc-palette-success-main); }
+.outlined.red { --_border: var(--wc-palette-error-main); }
+.outlined.yellow { --_border: var(--wc-palette-warning-main); }
+.outlined.blue { --_border: var(--wc-palette-info-main); }
+.outlined.purple { --_border: var(--wc-palette-secondary-main); }
+.outlined.orange { --_border: var(--wc-palette-primary-main); }
+.outlined.neutral { --_border: var(--wc-palette-border-strong); }
+:is(.outlined, .inline).green { --_fg: var(--wc-palette-success-text); }
+:is(.outlined, .inline).red { --_fg: var(--wc-palette-error-text); }
+:is(.outlined, .inline).yellow { --_fg: var(--wc-palette-warning-text); }
+:is(.outlined, .inline).blue { --_fg: var(--wc-palette-info-text); }
+:is(.outlined, .inline).purple { --_fg: var(--wc-palette-secondary-main); }
+:is(.outlined, .inline).orange { --_fg: var(--wc-palette-primary-text); }
+:is(.outlined, .inline).neutral { --_fg: var(--wc-palette-text-primary); --_icon: var(--wc-palette-icon-primary); }
+.inline.neutralInverse { background: none; }
+
+.icon, .dot { color: var(--_icon, var(--_fg)); }
+.dot { background: var(--_icon, var(--_dot)); }

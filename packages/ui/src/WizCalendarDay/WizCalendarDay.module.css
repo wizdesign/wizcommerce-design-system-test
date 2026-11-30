@@ -1,0 +1,30 @@
+/* WizCalendarDay — Figma 59261:606835. Figma draws focus as a 2px inside stroke (cells tile edge to edge). */
+.root {
+  --_bg: transparent;
+  --_fg: var(--wc-palette-text-primary);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--wc-shape-radius-none);
+  background: var(--_bg);
+  color: var(--_fg);
+  box-shadow: inset 0 0 0 var(--_bw, 0) var(--_bc, transparent);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) { .root:hover:not(:disabled):not(.selected) { --_bg: var(--wc-palette-background-hover); } }
+.today { --_bw: 1px; --_bc: var(--wc-palette-border-bold); }
+.inRange { --_bg: var(--wc-palette-background-selected); }
+.selected { --_bg: var(--wc-palette-background-bold); --_fg: var(--wc-palette-text-inverse); --_bw: 0; }
+.outside { --_fg: var(--wc-palette-text-tertiary); }
+.root:disabled { --_fg: var(--wc-palette-text-disabled); cursor: not-allowed; }
+.root:focus { outline: none; }
+.root:focus-visible { --_bw: 2px; --_bc: var(--wc-palette-border-focus); }
+.dot { position: absolute; bottom: 6px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: var(--wc-shape-radius-full); background: var(--wc-palette-icon-inverse); }

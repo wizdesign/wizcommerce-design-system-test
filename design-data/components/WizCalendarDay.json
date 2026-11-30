@@ -1,0 +1,112 @@
+{
+ "name": "WizCalendarDay",
+ "id": "59261:606835",
+ "page": "Day",
+ "count": 11,
+ "props": {
+  "Date#60016:615": {
+   "type": "TEXT",
+   "def": "12"
+  },
+  "Focused#60519:2": {
+   "type": "BOOLEAN",
+   "def": false
+  },
+  "State": {
+   "type": "VARIANT",
+   "def": "Default",
+   "opts": [
+    "Default",
+    "Hover",
+    "Today",
+    "Range start",
+    "Range end",
+    "In range",
+    "Disabled",
+    "Outside month",
+    "Selected",
+    "Today selected",
+    "Focus"
+   ]
+  }
+ },
+ "defaultVariant": "State=Default",
+ "default": {
+  "t": "COMPONENT",
+  "n": "State=Default",
+  "w": 40,
+  "h": 40,
+  "al": "H 0 0 0 0 0 CENTER CENTER FIXED FIXED",
+  "sz": "FF",
+  "c": [
+   {
+    "t": "TEXT",
+    "n": "Date",
+    "h": 20,
+    "sz": "FH",
+    "fill": [
+     "palette/text/primary"
+    ],
+    "txt": "12",
+    "ts": "Text/SM/Regular",
+    "ta": "CENTER"
+   },
+   {
+    "t": "FRAME",
+    "n": "focus-ring",
+    "hidden": true
+   }
+  ]
+ },
+ "variantDiffs": {
+  "State=Hover": {
+   ".fill": "palette/background/hover"
+  },
+  "State=Focus": {
+   ".stroke": "palette/border/focus",
+   ".sw": 2
+  },
+  "State=Today": {
+   ".stroke": "palette/border/bold",
+   ".sw": 1
+  },
+  "State=Selected": {
+   "/Date.fill": "palette/text/inverse",
+   "/Date.ts": "Text/SM/Medium",
+   ".fill": "palette/background/bold"
+  },
+  "State=Today selected": {
+   "/Date.fill": "palette/text/inverse",
+   "/Date.ts": "Text/SM/Medium",
+   ".fill": "palette/background/bold",
+   "/today-dot.t": "ELLIPSE",
+   "/today-dot.w": 4,
+   "/today-dot.h": 4,
+   "/today-dot.sz": "FF",
+   "/today-dot.fill": "palette/icon/inverse"
+  },
+  "State=Range start": {
+   "/Date.fill": "palette/text/inverse",
+   "/Date.ts": "Text/SM/Medium",
+   ".fill": "palette/background/bold"
+  },
+  "State=In range": {
+   ".fill": "palette/background/selected"
+  },
+  "State=Range end": {
+   "/Date.fill": "palette/text/inverse",
+   "/Date.ts": "Text/SM/Medium",
+   ".fill": "palette/background/bold"
+  },
+  "State=Disabled": {
+   "/Date.fill": "palette/text/disabled"
+  },
+  "State=Outside month": {
+   "/Date.fill": "palette/text/tertiary"
+  }
+ },
+ "snippets": [
+  "// Proposed API — confirm package and props with FE\nimport { useState } from \"react\";\nimport { WizWeekDay } from \"@wizcommerce/ui\";\n\nexport function DeliveryDayPicker({ week, today }) {\n  const [selected, setSelected] = useState(today);\n\n  return (\n    <div role=\"listbox\" aria-label=\"Delivery day\">\n      {week.map((day) => (\n        <WizWeekDay\n          key={day.iso}\n          weekday={day.weekday}\n          date={day.date}\n          selected={day.iso === selected}\n          isToday={day.iso === today}\n          disabled={day.disabled}\n          onSelect={() => setSelected(day.iso)}\n        />\n      ))}\n    </div>\n  );\n}",
+  "// Proposed API — confirm package and props with FE\nimport { WizCalendarDay } from \"@wizcommerce/ui\";\n\nexport function DeliveryDateCell({ date, value, today, onSelect }) {\n  const isSelected = value && date.getTime() === value.getTime();\n  const isToday = date.getTime() === today.getTime();\n\n  return (\n    <WizCalendarDay\n      day={date}\n      selected={isSelected}\n      today={isToday}\n      disabled={date < today}\n      onClick={() => onSelect(date)}\n    />\n  );\n}"
+ ]
+}

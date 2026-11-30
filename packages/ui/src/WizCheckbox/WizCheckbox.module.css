@@ -1,0 +1,78 @@
+/* WizCheckbox — Figma 694:14 */
+.root {
+  --_fill: var(--wc-palette-primary-main);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wc-spacing-2);
+  padding: var(--wc-spacing-1) 0 var(--wc-spacing-1) var(--wc-spacing-1);
+  color: var(--wc-palette-text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.noLabel { padding: var(--wc-spacing-1); }
+.black { --_fill: var(--wc-palette-background-bold); }
+.control { position: relative; display: inline-flex; flex: none; width: 20px; height: 20px; }
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+  z-index: 1;
+}
+.box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--wc-palette-icon-secondary);
+  border-radius: var(--wc-shape-radius-sm);
+  background: var(--wc-palette-background-surface);
+  color: var(--wc-palette-icon-inverse);
+  transition: background-color var(--wc-duration-fast) var(--wc-easing-standard), border-color var(--wc-duration-fast) var(--wc-easing-standard);
+}
+/* hover / pressed halo (28×28, radius md) */
+.box::before {
+  content: "";
+  position: absolute;
+  inset: -5.5px;
+  border-radius: var(--wc-shape-radius-md);
+  background: transparent;
+  z-index: -1;
+}
+.control { isolation: isolate; }
+.mark { display: none; }
+.mark svg { width: 16px; height: 16px; }
+.dash { display: none; width: 10px; height: 2px; border-radius: var(--wc-shape-radius-xs); background: currentColor; }
+
+.input:checked + .box, .input:indeterminate + .box { background: var(--_fill); border-color: transparent; }
+.input:checked:not(:indeterminate) + .box .mark { display: inline-flex; }
+.input:indeterminate + .box .dash { display: block; }
+
+@media (hover: hover) {
+  .root:hover .input:not(:disabled) + .box { border-color: var(--wc-palette-border-bold); }
+  .root:hover .input:not(:disabled) + .box::before { background: var(--wc-palette-background-hover); }
+  .root:hover .input:not(:disabled):is(:checked, :indeterminate) + .box { border-color: transparent; }
+}
+.root:active .input:not(:disabled) + .box::before { background: var(--wc-palette-background-selected); }
+.root:active .input:not(:disabled):not(:checked):not(:indeterminate) + .box { border-color: var(--wc-palette-border-bold); }
+
+.error .input:not(:checked):not(:indeterminate) + .box { border-color: var(--wc-palette-error-main); }
+
+.input:disabled + .box { background: var(--wc-palette-background-muted); border-color: var(--wc-palette-border-disabled); }
+.input:disabled:is(:checked, :indeterminate) + .box { background: var(--wc-palette-background-disabled); border-color: transparent; }
+.disabled { cursor: not-allowed; color: var(--wc-palette-text-disabled); }
+
+.input:focus-visible + .box::after {
+  content: "";
+  position: absolute;
+  inset: -5.5px;
+  border: 2px solid var(--wc-palette-border-focus);
+  border-radius: var(--wc-shape-radius-md);
+  pointer-events: none;
+}

@@ -1,0 +1,5 @@
+/* Graph Lines (Small) — Figma 54179:419659 */
+.root { display: inline-block; flex: none; width: 88px; height: 26px; color: var(--wc-palette-primary-main); }
+.neutral { color: var(--wc-palette-icon-secondary); }
+.positive { color: var(--wc-palette-icon-success); }
+.negative { color: var(--wc-palette-icon-error); }

@@ -1,0 +1,125 @@
+{
+ "name": "WizStatusIcon",
+ "id": "59795:584232",
+ "page": "Progress Bar",
+ "count": 3,
+ "props": {
+  "State": {
+   "type": "VARIANT",
+   "def": "Success",
+   "opts": [
+    "Loading",
+    "Success",
+    "Error"
+   ]
+  }
+ },
+ "defaultVariant": "State=Success",
+ "default": {
+  "t": "COMPONENT",
+  "n": "State=Success",
+  "w": 16,
+  "h": 16,
+  "al": "H 0 0 0 0 0 CENTER CENTER FIXED FIXED",
+  "sz": "FF",
+  "r": 8,
+  "fill": [
+   "palette/success/main"
+  ],
+  "c": [
+   {
+    "t": "INSTANCE",
+    "n": "check",
+    "w": 12,
+    "h": 12,
+    "sz": "FF",
+    "main": "check",
+    "c": [
+     {
+      "t": "VECTOR",
+      "n": "Vector",
+      "w": 12,
+      "h": 12,
+      "sz": "FF"
+     },
+     {
+      "t": "VECTOR",
+      "n": "Vector",
+      "w": 8,
+      "h": 5,
+      "sz": "FF",
+      "stroke": [
+       "palette/icon/inverse"
+      ],
+      "sw": 1.5,
+      "sa": "CENTER"
+     }
+    ]
+   }
+  ]
+ },
+ "variantDiffs": {
+  "State=Loading": {
+   ".al": "∅",
+   ".r": "∅",
+   ".fill": "∅",
+   "/check.t": "∅",
+   "/check.w": "∅",
+   "/check.h": "∅",
+   "/check.sz": "∅",
+   "/check.main": "∅",
+   "/check/Vector.t": "∅",
+   "/check/Vector.w": "∅",
+   "/check/Vector.h": "∅",
+   "/check/Vector.sz": "∅",
+   "/check/Vector.stroke": "∅",
+   "/check/Vector.sw": "∅",
+   "/check/Vector.sa": "∅",
+   "/Track.t": "ELLIPSE",
+   "/Track.w": 16,
+   "/Track.h": 16,
+   "/Track.sz": "FF",
+   "/Track.fill": "palette/tonal/pressed",
+   "/Track.arc": "0 6.283 0.75",
+   "/Arc.t": "ELLIPSE",
+   "/Arc.w": 16,
+   "/Arc.h": 16,
+   "/Arc.sz": "FF",
+   "/Arc.fill": "palette/primary/dark",
+   "/Arc.arc": "-1.571 2.356 0.75"
+  },
+  "State=Error": {
+   ".fill": "palette/error/main",
+   "/check.t": "∅",
+   "/check.w": "∅",
+   "/check.h": "∅",
+   "/check.sz": "∅",
+   "/check.main": "∅",
+   "/check/Vector.t": "∅",
+   "/check/Vector.w": "∅",
+   "/check/Vector.h": "∅",
+   "/check/Vector.sz": "∅",
+   "/check/Vector.stroke": "∅",
+   "/check/Vector.sw": "∅",
+   "/check/Vector.sa": "∅",
+   "/x.t": "INSTANCE",
+   "/x.w": 12,
+   "/x.h": 12,
+   "/x.sz": "FF",
+   "/x.main": "x",
+   "/x/Vector.t": "VECTOR",
+   "/x/Vector.w": 6,
+   "/x/Vector.h": 6,
+   "/x/Vector.sz": "FF",
+   "/x/Vector.stroke": "palette/icon/inverse",
+   "/x/Vector.sw": 1.5,
+   "/x/Vector.sa": "CENTER"
+  }
+ },
+ "snippets": [
+  "// Proposed API — confirm package and props with FE\nimport { useEffect, useState } from \"react\";\nimport { WizProgressBar } from \"@wizcommerce/ui\";\n\nexport function ImportProgress({ jobId, totalRows }) {\n  const [processed, setProcessed] = useState(0);\n\n  useEffect(() => {\n    const timer = setInterval(async () => {\n      const res = await fetch(`/api/imports/${jobId}`);\n      const job = await res.json();\n      setProcessed(job.processedRows);\n    }, 2000);\n    return () => clearInterval(timer);\n  }, [jobId]);\n\n  const percent = Math.round((processed / totalRows) * 100);\n  const variant = percent === 100 ? \"default\" : \"brand\";\n\n  return (\n    <div>\n      <p id=\"import-label\">Importing products</p>\n      <WizProgressBar\n        variant={variant}\n        size=\"lg\"\n        value={percent}\n        aria-labelledby=\"import-label\"\n        aria-valuetext={`${processed} of ${totalRows} rows`}\n      />\n      <p>\n        {processed.toLocaleString()} of {totalRows.toLocaleString()} rows · {percent}%\n      </p>\n    </div>\n  );\n}",
+  "// Proposed API — confirm package and props with FE\nimport { WizStatusIcon } from \"@wizcommerce/ui\";\n\nconst LABELS = {\n  loading: \"Syncing\",\n  success: \"Synced\",\n  error: \"Sync failed\",\n};\n\nexport function SyncStatus({ name, status }) {\n  return (\n    <div className=\"sync-row\">\n      <WizStatusIcon status={status} aria-hidden=\"true\" />\n      <span>{name}</span>\n      <span role=\"status\" aria-live=\"polite\">\n        {LABELS[status]}\n      </span>\n    </div>\n  );\n}",
+  "Task, upload or import progress. Use WizProgressBar.",
+  "// Proposed API — confirm package and props with FE\nimport { WizUsageMeter } from \"@wizcommerce/ui\";\n\nexport function CreditUsage({ used, plan, cap, paused }) {\n  const state = paused\n    ? \"paused\"\n    : used > plan\n      ? \"overPlan\"\n      : \"onTrack\";\n\n  return (\n    <WizUsageMeter\n      state={state}\n      used={used}\n      plan={plan}\n      cap={cap}\n      planLabel={`${plan.toLocaleString(\"en-US\")} plan`}\n      capLabel={`${cap.toLocaleString(\"en-US\")} overage cap`}\n      aria-label=\"WizPilot credits used\"\n    />\n  );\n}"
+ ]
+}

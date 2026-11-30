@@ -1,0 +1,169 @@
+{
+ "name": "WizFilterTabItem",
+ "id": "56119:404910",
+ "page": "Selector (Filters)",
+ "count": 5,
+ "props": {
+  "Applied#56132:88": {
+   "type": "BOOLEAN",
+   "def": true
+  },
+  "Label#60016:969": {
+   "type": "TEXT",
+   "def": "Quick Filters"
+  },
+  "Count#60016:972": {
+   "type": "TEXT",
+   "def": "1"
+  },
+  "State": {
+   "type": "VARIANT",
+   "def": "Default",
+   "opts": [
+    "Default",
+    "Selected",
+    "Hover",
+    "Focus",
+    "Disabled"
+   ]
+  }
+ },
+ "defaultVariant": "State=Default",
+ "default": {
+  "t": "COMPONENT",
+  "n": "State=Default",
+  "w": 130,
+  "h": 50,
+  "al": "H 14 16 14 16 8 MIN CENTER FIXED FIXED",
+  "sz": "FF",
+  "fill": [
+   "palette/background/muted"
+  ],
+  "c": [
+   {
+    "t": "FRAME",
+    "n": "label-group",
+    "w": 86,
+    "h": 18,
+    "al": "H 0 0 0 0 8 MIN CENTER FIXED AUTO",
+    "alv": "itemSpacing=spacing/component/sm",
+    "sz": "FH",
+    "c": [
+     {
+      "t": "ELLIPSE",
+      "n": "dot",
+      "w": 6,
+      "h": 6,
+      "sz": "FF",
+      "fill": [
+       "palette/primary/dark"
+      ]
+     },
+     {
+      "t": "TEXT",
+      "n": "Label",
+      "h": 18,
+      "sz": "FH",
+      "fill": [
+       "palette/text/primary"
+      ],
+      "txt": "Quick Filters",
+      "ts": "Text/XS/Regular"
+     }
+    ]
+   },
+   {
+    "t": "TEXT",
+    "n": "Count",
+    "h": 18,
+    "sz": "HH",
+    "fill": [
+     "palette/text/secondary"
+    ],
+    "txt": "1",
+    "ts": "Text/XS/Regular"
+   }
+  ]
+ },
+ "defaultWithHidden": {
+  "t": "COMPONENT",
+  "n": "State=Default",
+  "w": 130,
+  "h": 50,
+  "al": "H 14 16 14 16 8 MIN CENTER FIXED FIXED",
+  "sz": "FF",
+  "fill": [
+   "palette/background/muted"
+  ],
+  "c": [
+   {
+    "t": "FRAME",
+    "n": "label-group",
+    "w": 86,
+    "h": 18,
+    "al": "H 0 0 0 0 8 MIN CENTER FIXED AUTO",
+    "alv": "itemSpacing=spacing/component/sm",
+    "sz": "FH",
+    "c": [
+     {
+      "t": "ELLIPSE",
+      "n": "dot",
+      "w": 6,
+      "h": 6,
+      "sz": "FF",
+      "fill": [
+       "palette/primary/dark"
+      ]
+     },
+     {
+      "t": "TEXT",
+      "n": "Label",
+      "h": 18,
+      "sz": "FH",
+      "fill": [
+       "palette/text/primary"
+      ],
+      "txt": "Quick Filters",
+      "ts": "Text/XS/Regular"
+     }
+    ]
+   },
+   {
+    "t": "TEXT",
+    "n": "Count",
+    "h": 18,
+    "sz": "HH",
+    "fill": [
+     "palette/text/secondary"
+    ],
+    "txt": "1",
+    "ts": "Text/XS/Regular"
+   }
+  ]
+ },
+ "variantDiffs": {
+  "State=Hover": {
+   ".fill": "palette/background/hover"
+  },
+  "State=Focus": {
+   ".stroke": "palette/border/focus",
+   ".sw": 2
+  },
+  "State=Selected": {
+   ".fill": "palette/background/surface",
+   "/selected-bar.t": "RECTANGLE",
+   "/selected-bar.w": 2,
+   "/selected-bar.h": 50,
+   "/selected-bar.sz": "FF",
+   "/selected-bar.fill": "palette/text/primary"
+  },
+  "State=Disabled": {
+   "/label-group/dot.fill": "palette/text/disabled",
+   "/label-group/Label.fill": "palette/text/disabled",
+   "/Count.fill": "palette/text/disabled"
+  }
+ },
+ "snippets": [
+  "// Proposed API — confirm package and props with FE\nimport { useState } from \"react\";\nimport { WizFilterTabItem } from \"@wizcommerce/ui\";\n\nconst groups = [\n  { id: \"quick\", label: \"Quick Filters\", count: 1 },\n  { id: \"category\", label: \"Category\", count: 3 },\n  { id: \"price\", label: \"Price\", count: 0 },\n  { id: \"brand\", label: \"Brand\", count: 0 },\n];\n\nexport function FilterTabs() {\n  const [active, setActive] = useState(\"quick\");\n\n  return (\n    <div role=\"tablist\" aria-orientation=\"vertical\" aria-label=\"Filters\">\n      {groups.map((g) => (\n        <WizFilterTabItem\n          key={g.id}\n          role=\"tab\"\n          id={`tab-${g.id}`}\n          aria-controls={`panel-${g.id}`}\n          aria-selected={active === g.id}\n          selected={active === g.id}\n          applied={g.count > 0}\n          label={g.label}\n          count={g.count}\n          onClick={() => setActive(g.id)}\n        />\n      ))}\n    </div>\n  );\n}"
+ ]
+}

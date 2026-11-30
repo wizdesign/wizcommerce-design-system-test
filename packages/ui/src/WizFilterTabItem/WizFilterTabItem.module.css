@@ -1,0 +1,28 @@
+/* WizFilterTabItem — Figma 56119:404910. Vertical padding is an unbound 14px (no token). */
+.root {
+  --_bg: var(--wc-palette-background-muted);
+  all: unset;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--wc-spacing-2);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 50px;
+  padding: 14px var(--wc-spacing-4);
+  background: var(--_bg);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.group { display: flex; flex: 1 1 auto; align-items: center; gap: var(--wc-spacing-component-sm); min-width: 0; }
+.dot { width: 6px; height: 6px; flex: none; border-radius: var(--wc-shape-radius-full); background: var(--wc-palette-primary-dark); }
+.label { flex: 1 1 auto; color: var(--wc-palette-text-primary); }
+.count { color: var(--wc-palette-text-secondary); }
+@media (hover: hover) { .root:hover:not(.selected):not(:disabled) { --_bg: var(--wc-palette-background-hover); } }
+.selected { --_bg: var(--wc-palette-background-surface); }
+/* Figma fills the 2px bar with palette/text/primary (a text token as a fill) — using border/bold, flagged in REPORT.md */
+.selected::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--wc-palette-border-bold); }
+.root:focus-visible { box-shadow: inset 0 0 0 2px var(--wc-palette-border-focus); }
+.root:disabled { cursor: not-allowed; }
+.root:disabled :is(.label, .count) { color: var(--wc-palette-text-disabled); }
+.root:disabled .dot { background: var(--wc-palette-text-disabled); }

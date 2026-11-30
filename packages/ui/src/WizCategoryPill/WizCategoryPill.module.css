@@ -1,0 +1,49 @@
+/* WizCategoryPill — Figma 697:33. Round radius is an unbound 20px in Figma; radius/full gives the same pill. */
+.root {
+  --_bg: var(--wc-palette-background-surface);
+  --_border: var(--wc-palette-border-default);
+  --_bw: 1px;
+  --_fg: var(--wc-palette-text-primary);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 32px;
+  padding: var(--wc-spacing-1) var(--wc-spacing-3);
+  border-radius: var(--wc-shape-radius-full);
+  background: var(--_bg);
+  box-shadow: inset 0 0 0 var(--_bw) var(--_border);
+  color: var(--_fg);
+  white-space: nowrap;
+}
+.square { border-radius: var(--wc-shape-radius-none); }
+.main { all: unset; display: inline-flex; align-items: center; cursor: pointer; }
+.main::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.root:has(.main:focus-visible) { --_border: var(--wc-palette-border-focus); --_bw: 2px; }
+@media (hover: hover) { .root:hover:not(.disabled):not(.selected) { --_bg: var(--wc-palette-background-canvas); } }
+.root:active:not(.disabled):not(.selected) { --_bg: var(--wc-palette-background-muted); --_border: var(--wc-palette-border-bold); }
+.selected { --_bg: var(--wc-palette-background-selected); --_border: var(--wc-palette-border-strong); }
+.selected.black { --_bg: var(--wc-palette-background-bold); --_bw: 0; --_fg: var(--wc-palette-text-inverse); }
+.disabled { --_bg: var(--wc-palette-background-disabled); --_border: var(--wc-palette-border-disabled); --_fg: var(--wc-palette-text-disabled); }
+.disabled .main { cursor: not-allowed; }
+.count { padding-left: var(--wc-spacing-1); color: var(--wc-palette-text-secondary); }
+.selected.black .count { color: inherit; }
+.disabled .count { color: inherit; }
+.remove {
+  all: unset;
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  margin-right: calc(-1 * var(--wc-spacing-1));
+  padding: var(--wc-spacing-1) 0 var(--wc-spacing-1) var(--wc-spacing-2);
+  color: var(--wc-palette-icon-primary);
+  cursor: pointer;
+}
+.selected.black .remove { color: var(--wc-palette-icon-inverse); }
+.remove svg { width: 16px; height: 16px; }
+.remove:focus-visible { outline: 2px solid var(--wc-palette-border-focus); outline-offset: 0; border-radius: var(--wc-shape-radius-xs); }

@@ -1,0 +1,501 @@
+{
+ "name": "WizFilterDropdown",
+ "id": "53033:126393",
+ "page": "Selector (Filters)",
+ "count": 36,
+ "props": {
+  "Dropdown#56002:40": {
+   "type": "BOOLEAN",
+   "def": false
+  },
+  "Label#60016:931": {
+   "type": "TEXT",
+   "def": "Name of Filter"
+  },
+  "State": {
+   "type": "VARIANT",
+   "def": "Default",
+   "opts": [
+    "Default",
+    "Hover",
+    "Selected",
+    "Pressed",
+    "Focus",
+    "Disabled"
+   ]
+  },
+  "Size": {
+   "type": "VARIANT",
+   "def": "sm",
+   "opts": [
+    "md",
+    "sm",
+    "lg"
+   ]
+  },
+  "Type": {
+   "type": "VARIANT",
+   "def": "Square",
+   "opts": [
+    "Round",
+    "Square"
+   ]
+  }
+ },
+ "defaultVariant": "State=Default, Size=sm, Type=Square",
+ "default": {
+  "t": "COMPONENT",
+  "n": "State=Default, Size=sm, Type=Square",
+  "w": 107,
+  "h": 32,
+  "al": "H 6 12 6 16 8 MIN CENTER AUTO FIXED",
+  "alv": "paddingRight=spacing/3,paddingLeft=spacing/4",
+  "sz": "HF",
+  "r": 2,
+  "rv": "shape/radius/xs",
+  "fill": [
+   "palette/background/surface"
+  ],
+  "stroke": [
+   "palette/border/default"
+  ],
+  "sw": 1,
+  "c": [
+   {
+    "t": "TEXT",
+    "n": "Label",
+    "h": 18,
+    "sz": "HH",
+    "fill": [
+     "palette/text/primary"
+    ],
+    "txt": "Name of Filter",
+    "ts": "Text/XS/Regular"
+   },
+   {
+    "t": "INSTANCE",
+    "n": "chevron-down",
+    "hidden": true
+   }
+  ]
+ },
+ "defaultWithHidden": {
+  "t": "COMPONENT",
+  "n": "State=Default, Size=sm, Type=Square",
+  "w": 107,
+  "h": 32,
+  "al": "H 6 12 6 16 8 MIN CENTER AUTO FIXED",
+  "alv": "paddingRight=spacing/3,paddingLeft=spacing/4",
+  "sz": "HF",
+  "r": 2,
+  "rv": "shape/radius/xs",
+  "fill": [
+   "palette/background/surface"
+  ],
+  "stroke": [
+   "palette/border/default"
+  ],
+  "sw": 1,
+  "c": [
+   {
+    "t": "TEXT",
+    "n": "Label",
+    "h": 18,
+    "sz": "HH",
+    "fill": [
+     "palette/text/primary"
+    ],
+    "txt": "Name of Filter",
+    "ts": "Text/XS/Regular"
+   },
+   {
+    "t": "INSTANCE",
+    "n": "chevron-down",
+    "hidden": true,
+    "w": 18,
+    "h": 18,
+    "sz": "FF",
+    "main": "chevron-down",
+    "c": [
+     {
+      "t": "VECTOR",
+      "n": "Vector",
+      "w": 18,
+      "h": 18,
+      "sz": "FF"
+     },
+     {
+      "t": "VECTOR",
+      "n": "Vector",
+      "w": 9,
+      "h": 5,
+      "sz": "FF",
+      "stroke": [
+       "palette/icon/primary"
+      ],
+      "sw": 1.5,
+      "sa": "CENTER"
+     }
+    ]
+   }
+  ]
+ },
+ "variantDiffs": {
+  "State=Default, Size=md, Type=Square": {
+   ".w": 117,
+   ".h": 40,
+   ".al": "H 8 12 8 16 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingTop=spacing/2,paddingRight=spacing/3,paddingBottom=spacing/2,paddingLeft=spacing/4",
+   "/Label.h": 20,
+   "/Label.ts": "Text/SM/Regular"
+  },
+  "State=Default, Size=lg, Type=Square": {
+   ".w": 117,
+   ".h": 44,
+   ".al": "H 12 12 12 16 8 MIN CENTER AUTO AUTO",
+   ".alv": "paddingTop=spacing/component/md,paddingRight=spacing/3,paddingBottom=spacing/component/md,paddingLeft=spacing/4",
+   ".sz": "HH",
+   "/Label.h": 20,
+   "/Label.ts": "Text/SM/Regular"
+  },
+  "State=Hover, Size=md, Type=Square": {
+   ".w": 117,
+   ".h": 40,
+   ".al": "H 8 12 8 16 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingTop=spacing/2,paddingRight=spacing/3,paddingBottom=spacing/2,paddingLeft=spacing/4",
+   ".fill": "palette/background/muted",
+   "/Label.h": 20,
+   "/Label.ts": "Text/SM/Regular"
+  },
+  "State=Hover, Size=lg, Type=Square": {
+   ".w": 117,
+   ".h": 44,
+   ".al": "H 12 12 12 16 8 MIN CENTER AUTO AUTO",
+   ".alv": "paddingTop=spacing/component/md,paddingRight=spacing/3,paddingBottom=spacing/component/md,paddingLeft=spacing/4",
+   ".sz": "HH",
+   ".fill": "palette/background/muted",
+   "/Label.h": 20,
+   "/Label.ts": "Text/SM/Regular"
+  },
+  "State=Hover, Size=sm, Type=Square": {
+   ".fill": "palette/background/muted"
+  },
+  "State=Selected, Size=md, Type=Square": {
+   ".w": 131,
+   ".h": 40,
+   ".al": "H 8 12 8 16 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingTop=spacing/2,paddingRight=spacing/3,paddingBottom=spacing/2,paddingLeft=spacing/4",
+   "/Label.h": 20,
+   "/Label.ts": "Text/SM/Regular",
+   "/dot.t": "ELLIPSE",
+   "/dot.w": 6,
+   "/dot.h": 6,
+   "/dot.sz": "FF",
+   "/dot.fill": "palette/primary/dark"
+  },
+  "State=Selected, Size=lg, Type=Square": {
+   ".w": 131,
+   ".h": 44,
+   ".al": "H 12 12 12 16 8 MIN CENTER AUTO AUTO",
+   ".alv": "paddingTop=spacing/component/md,paddingRight=spacing/3,paddingBottom=spacing/component/md,paddingLeft=spacing/4",
+   ".sz": "HH",
+   "/Label.h": 20,
+   "/Label.ts": "Text/SM/Regular",
+   "/dot.t": "ELLIPSE",
+   "/dot.w": 6,
+   "/dot.h": 6,
+   "/dot.sz": "FF",
+   "/dot.fill": "palette/primary/dark"
+  },
+  "State=Selected, Size=sm, Type=Square": {
+   ".w": 121,
+   "/dot.t": "ELLIPSE",
+   "/dot.w": 6,
+   "/dot.h": 6,
+   "/dot.sz": "FF",
+   "/dot.fill": "palette/primary/dark"
+  },
+  "State=Default, Size=md, Type=Round": {
+   ".w": 113,
+   ".h": 40,
+   ".al": "H 8 12 8 12 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingTop=spacing/2,paddingRight=spacing/component/md,paddingBottom=spacing/2,paddingLeft=spacing/3,itemSpacing=spacing/2",
+   ".r": 20,
+   ".rv": "∅",
+   "/Label.h": 20,
+   "/Label.ts": "Text/SM/Regular"
+  },
+  "State=Default, Size=sm, Type=Round": {
+   ".w": 103,
+   ".al": "H 6 12 6 12 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingRight=spacing/component/md,paddingLeft=spacing/3,itemSpacing=spacing/2",
+   ".r": 20,
+   ".rv": "∅"
+  },
+  "State=Default, Size=lg, Type=Round": {
+   ".w": 113,
+   ".h": 44,
+   ".al": "H 12 12 12 12 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingTop=spacing/component/md,paddingRight=spacing/component/md,paddingBottom=spacing/component/md,paddingLeft=spacing/3,itemSpacing=spacing/2",
+   ".r": 20,
+   ".rv": "∅",
+   "/Label.h": 20,
+   "/Label.ts": "Text/SM/Regular"
+  },
+  "State=Hover, Size=md, Type=Round": {
+   ".w": 113,
+   ".h": 40,
+   ".al": "H 8 12 8 12 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingTop=spacing/2,paddingRight=spacing/component/md,paddingBottom=spacing/2,paddingLeft=spacing/3,itemSpacing=spacing/2",
+   ".r": 20,
+   ".rv": "∅",
+   ".fill": "palette/background/muted",
+   "/Label.h": 20,
+   "/Label.ts": "Text/SM/Regular"
+  },
+  "State=Hover, Size=sm, Type=Round": {
+   ".w": 103,
+   ".al": "H 6 12 6 12 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingRight=spacing/component/md,paddingLeft=spacing/3,itemSpacing=spacing/2",
+   ".r": 20,
+   ".rv": "∅",
+   ".fill": "palette/background/muted"
+  },
+  "State=Hover, Size=lg, Type=Round": {
+   ".w": 113,
+   ".h": 44,
+   ".al": "H 12 12 12 12 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingTop=spacing/component/md,paddingRight=spacing/component/md,paddingBottom=spacing/component/md,paddingLeft=spacing/3,itemSpacing=spacing/2",
+   ".r": 20,
+   ".rv": "∅",
+   ".fill": "palette/background/muted",
+   "/Label.h": 20,
+   "/Label.ts": "Text/SM/Regular"
+  },
+  "State=Selected, Size=md, Type=Round": {
+   ".w": 127,
+   ".h": 40,
+   ".al": "H 8 12 8 12 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingTop=spacing/2,paddingRight=spacing/component/md,paddingBottom=spacing/2,paddingLeft=spacing/3,itemSpacing=spacing/2",
+   ".r": 20,
+   ".rv": "∅",
+   "/Label.h": 20,
+   "/Label.ts": "Text/SM/Regular",
+   "/dot.t": "ELLIPSE",
+   "/dot.w": 6,
+   "/dot.h": 6,
+   "/dot.sz": "FF",
+   "/dot.fill": "palette/primary/dark"
+  },
+  "State=Selected, Size=sm, Type=Round": {
+   ".w": 117,
+   ".al": "H 6 12 6 12 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingRight=spacing/component/md,paddingLeft=spacing/3,itemSpacing=spacing/2",
+   ".r": 20,
+   ".rv": "∅",
+   "/dot.t": "ELLIPSE",
+   "/dot.w": 6,
+   "/dot.h": 6,
+   "/dot.sz": "FF",
+   "/dot.fill": "palette/primary/dark"
+  },
+  "State=Selected, Size=lg, Type=Round": {
+   ".w": 127,
+   ".h": 44,
+   ".al": "H 12 12 12 12 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingTop=spacing/component/md,paddingRight=spacing/component/md,paddingBottom=spacing/component/md,paddingLeft=spacing/3,itemSpacing=spacing/2",
+   ".r": 20,
+   ".rv": "∅",
+   "/Label.h": 20,
+   "/Label.ts": "Text/SM/Regular",
+   "/dot.t": "ELLIPSE",
+   "/dot.w": 6,
+   "/dot.h": 6,
+   "/dot.sz": "FF",
+   "/dot.fill": "palette/primary/dark"
+  },
+  "State=Pressed, Size=sm, Type=Square": {
+   ".fill": "palette/background/muted",
+   ".stroke": "palette/border/bold"
+  },
+  "State=Focus, Size=sm, Type=Square": {
+   ".stroke": "palette/border/focus",
+   ".sw": 2
+  },
+  "State=Disabled, Size=sm, Type=Square": {
+   ".fill": "palette/background/disabled",
+   ".stroke": "palette/border/disabled",
+   "/Label.fill": "palette/text/disabled"
+  },
+  "State=Pressed, Size=md, Type=Square": {
+   ".w": 117,
+   ".h": 40,
+   ".al": "H 8 12 8 16 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingTop=spacing/2,paddingRight=spacing/3,paddingBottom=spacing/2,paddingLeft=spacing/4",
+   ".fill": "palette/background/muted",
+   ".stroke": "palette/border/bold",
+   "/Label.h": 20,
+   "/Label.ts": "Text/SM/Regular"
+  },
+  "State=Focus, Size=md, Type=Square": {
+   ".w": 117,
+   ".h": 40,
+   ".al": "H 8 12 8 16 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingTop=spacing/2,paddingRight=spacing/3,paddingBottom=spacing/2,paddingLeft=spacing/4",
+   ".stroke": "palette/border/focus",
+   ".sw": 2,
+   "/Label.h": 20,
+   "/Label.ts": "Text/SM/Regular"
+  },
+  "State=Disabled, Size=md, Type=Square": {
+   ".w": 117,
+   ".h": 40,
+   ".al": "H 8 12 8 16 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingTop=spacing/2,paddingRight=spacing/3,paddingBottom=spacing/2,paddingLeft=spacing/4",
+   ".fill": "palette/background/disabled",
+   ".stroke": "palette/border/disabled",
+   "/Label.h": 20,
+   "/Label.fill": "palette/text/disabled",
+   "/Label.ts": "Text/SM/Regular"
+  },
+  "State=Pressed, Size=lg, Type=Square": {
+   ".w": 117,
+   ".h": 44,
+   ".al": "H 12 12 12 16 8 MIN CENTER AUTO AUTO",
+   ".alv": "paddingTop=spacing/component/md,paddingRight=spacing/3,paddingBottom=spacing/component/md,paddingLeft=spacing/4",
+   ".sz": "HH",
+   ".fill": "palette/background/muted",
+   ".stroke": "palette/border/bold",
+   "/Label.h": 20,
+   "/Label.ts": "Text/SM/Regular"
+  },
+  "State=Focus, Size=lg, Type=Square": {
+   ".w": 117,
+   ".h": 44,
+   ".al": "H 12 12 12 16 8 MIN CENTER AUTO AUTO",
+   ".alv": "paddingTop=spacing/component/md,paddingRight=spacing/3,paddingBottom=spacing/component/md,paddingLeft=spacing/4",
+   ".sz": "HH",
+   ".stroke": "palette/border/focus",
+   ".sw": 2,
+   "/Label.h": 20,
+   "/Label.ts": "Text/SM/Regular"
+  },
+  "State=Disabled, Size=lg, Type=Square": {
+   ".w": 117,
+   ".h": 44,
+   ".al": "H 12 12 12 16 8 MIN CENTER AUTO AUTO",
+   ".alv": "paddingTop=spacing/component/md,paddingRight=spacing/3,paddingBottom=spacing/component/md,paddingLeft=spacing/4",
+   ".sz": "HH",
+   ".fill": "palette/background/disabled",
+   ".stroke": "palette/border/disabled",
+   "/Label.h": 20,
+   "/Label.fill": "palette/text/disabled",
+   "/Label.ts": "Text/SM/Regular"
+  },
+  "State=Pressed, Size=sm, Type=Round": {
+   ".w": 103,
+   ".al": "H 6 12 6 12 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingRight=spacing/component/md,paddingLeft=spacing/3,itemSpacing=spacing/2",
+   ".r": 20,
+   ".rv": "∅",
+   ".fill": "palette/background/muted",
+   ".stroke": "palette/border/bold"
+  },
+  "State=Focus, Size=sm, Type=Round": {
+   ".w": 103,
+   ".al": "H 6 12 6 12 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingRight=spacing/component/md,paddingLeft=spacing/3,itemSpacing=spacing/2",
+   ".r": 20,
+   ".rv": "∅",
+   ".stroke": "palette/border/focus",
+   ".sw": 2
+  },
+  "State=Disabled, Size=sm, Type=Round": {
+   ".w": 103,
+   ".al": "H 6 12 6 12 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingRight=spacing/component/md,paddingLeft=spacing/3,itemSpacing=spacing/2",
+   ".r": 20,
+   ".rv": "∅",
+   ".fill": "palette/background/disabled",
+   ".stroke": "palette/border/disabled",
+   "/Label.fill": "palette/text/disabled"
+  },
+  "State=Pressed, Size=md, Type=Round": {
+   ".w": 113,
+   ".h": 40,
+   ".al": "H 8 12 8 12 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingTop=spacing/2,paddingRight=spacing/component/md,paddingBottom=spacing/2,paddingLeft=spacing/3,itemSpacing=spacing/2",
+   ".r": 20,
+   ".rv": "∅",
+   ".fill": "palette/background/muted",
+   ".stroke": "palette/border/bold",
+   "/Label.h": 20,
+   "/Label.ts": "Text/SM/Regular"
+  },
+  "State=Focus, Size=md, Type=Round": {
+   ".w": 113,
+   ".h": 40,
+   ".al": "H 8 12 8 12 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingTop=spacing/2,paddingRight=spacing/component/md,paddingBottom=spacing/2,paddingLeft=spacing/3,itemSpacing=spacing/2",
+   ".r": 20,
+   ".rv": "∅",
+   ".stroke": "palette/border/focus",
+   ".sw": 2,
+   "/Label.h": 20,
+   "/Label.ts": "Text/SM/Regular"
+  },
+  "State=Disabled, Size=md, Type=Round": {
+   ".w": 113,
+   ".h": 40,
+   ".al": "H 8 12 8 12 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingTop=spacing/2,paddingRight=spacing/component/md,paddingBottom=spacing/2,paddingLeft=spacing/3,itemSpacing=spacing/2",
+   ".r": 20,
+   ".rv": "∅",
+   ".fill": "palette/background/disabled",
+   ".stroke": "palette/border/disabled",
+   "/Label.h": 20,
+   "/Label.fill": "palette/text/disabled",
+   "/Label.ts": "Text/SM/Regular"
+  },
+  "State=Pressed, Size=lg, Type=Round": {
+   ".w": 113,
+   ".h": 44,
+   ".al": "H 12 12 12 12 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingTop=spacing/component/md,paddingRight=spacing/component/md,paddingBottom=spacing/component/md,paddingLeft=spacing/3,itemSpacing=spacing/2",
+   ".r": 20,
+   ".rv": "∅",
+   ".fill": "palette/background/muted",
+   ".stroke": "palette/border/bold",
+   "/Label.h": 20,
+   "/Label.ts": "Text/SM/Regular"
+  },
+  "State=Focus, Size=lg, Type=Round": {
+   ".w": 113,
+   ".h": 44,
+   ".al": "H 12 12 12 12 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingTop=spacing/component/md,paddingRight=spacing/component/md,paddingBottom=spacing/component/md,paddingLeft=spacing/3,itemSpacing=spacing/2",
+   ".r": 20,
+   ".rv": "∅",
+   ".stroke": "palette/border/focus",
+   ".sw": 2,
+   "/Label.h": 20,
+   "/Label.ts": "Text/SM/Regular"
+  },
+  "State=Disabled, Size=lg, Type=Round": {
+   ".w": 113,
+   ".h": 44,
+   ".al": "H 12 12 12 12 8 MIN CENTER AUTO FIXED",
+   ".alv": "paddingTop=spacing/component/md,paddingRight=spacing/component/md,paddingBottom=spacing/component/md,paddingLeft=spacing/3,itemSpacing=spacing/2",
+   ".r": 20,
+   ".rv": "∅",
+   ".fill": "palette/background/disabled",
+   ".stroke": "palette/border/disabled",
+   "/Label.h": 20,
+   "/Label.fill": "palette/text/disabled",
+   "/Label.ts": "Text/SM/Regular"
+  }
+ },
+ "snippets": [
+  "// Proposed API — confirm package and props with FE\nimport { useState } from \"react\";\nimport { WizFilterDropdown } from \"@wizcommerce/ui\";\n\nconst OPTIONS = [\"Under $50\", \"$50 – $100\", \"$100 – $250\", \"Over $250\"];\n\nexport function PriceFilter({ onChange }) {\n  const [value, setValue] = useState(null);\n  const [open, setOpen] = useState(false);\n\n  return (\n    <WizFilterDropdown\n      variant=\"square\"\n      size=\"md\"\n      label=\"Price\"\n      value={value}\n      selected={value !== null}\n      open={open}\n      onOpenChange={setOpen}\n      options={OPTIONS}\n      onSelect={(next) => {\n        setValue(next);\n        setOpen(false);\n        onChange?.(next);\n      }}\n      aria-label={value ? `Price: ${value}` : \"Price\"}\n    />\n  );\n}"
+ ]
+}

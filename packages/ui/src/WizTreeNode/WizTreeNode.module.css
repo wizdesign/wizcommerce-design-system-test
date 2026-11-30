@@ -1,0 +1,26 @@
+/* WizTreeNode — Figma 55929:377991 */
+.item { outline: none; }
+.row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wc-spacing-1);
+  box-sizing: border-box;
+  height: 28px;
+  padding: 0 var(--wc-spacing-2) 0 0;
+  border-radius: var(--wc-shape-radius-sm);
+  cursor: pointer;
+}
+.l1 .row, .row.l1 { padding-left: var(--wc-spacing-4); }
+.row.l2 { padding-left: var(--wc-spacing-7); }
+@media (hover: hover) { .row:hover:not(.disabled) { background: var(--wc-palette-background-hover); } }
+.item:focus-visible > .row { box-shadow: inset 0 0 0 2px var(--wc-palette-border-focus); }
+.toggle { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: none; color: var(--wc-palette-icon-secondary); }
+.circle { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 14px; height: 14px; border: 1.5px solid currentColor; border-radius: var(--wc-shape-radius-full); }
+.circle svg { width: 8px; height: 8px; }
+.check { display: inline-flex; pointer-events: none; }
+.label { color: var(--wc-palette-text-primary); }
+.count { color: var(--wc-palette-text-secondary); }
+.disabled { cursor: not-allowed; }
+.disabled .toggle { color: var(--wc-palette-icon-disabled); }
+.disabled :is(.label, .count) { color: var(--wc-palette-text-disabled); }
+.group { display: flex; flex-direction: column; }

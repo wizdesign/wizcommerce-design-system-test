@@ -1,0 +1,49 @@
+/* WizActionChip — Figma 763:3603 */
+.root {
+  --_bg: var(--wc-palette-background-surface);
+  --_border: var(--wc-palette-border-strong);
+  --_fg: var(--wc-palette-text-primary);
+  --_icon: var(--wc-palette-icon-primary);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wc-spacing-1);
+  box-sizing: border-box;
+  height: 24px;
+  margin: 0;
+  padding: var(--wc-spacing-1) var(--wc-spacing-2);
+  border: 1px solid var(--_border);
+  border-radius: var(--wc-shape-radius-full);
+  background: var(--_bg);
+  color: var(--_fg);
+  box-shadow: var(--wc-elevation-2);
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--wc-duration-fast) var(--wc-easing-standard);
+}
+.md { height: 32px; padding: var(--wc-spacing-1) var(--wc-spacing-3); }
+.iconOnly { justify-content: center; padding: var(--wc-spacing-1); width: 24px; }
+.iconOnly.md { padding: var(--wc-spacing-2); width: 32px; }
+.icon { display: inline-flex; color: var(--_icon); }
+.icon svg { width: 16px; height: 16px; }
+.root:focus { outline: none; }
+.root:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 2px solid var(--wc-palette-focus-ring);
+  border-radius: var(--wc-shape-radius-full);
+  pointer-events: none;
+}
+@media (hover: hover) { .root:hover:not(:disabled) { --_bg: var(--wc-palette-background-muted); } }
+.root:active:not(:disabled) { --_bg: var(--wc-palette-background-selected); }
+.selected { --_bg: var(--wc-palette-primary-bg); --_border: var(--wc-palette-primary-dark); }
+@media (hover: hover) { .selected:hover:not(:disabled) { --_bg: var(--wc-palette-primary-bg); } }
+.root:disabled {
+  --_bg: var(--wc-palette-background-muted);
+  --_border: var(--wc-palette-border-disabled);
+  --_fg: var(--wc-palette-text-disabled);
+  --_icon: var(--wc-palette-icon-disabled);
+  cursor: not-allowed;
+}

@@ -1,0 +1,22 @@
+/* WizImage — Figma 1103:80. Fixed frame per Type; override with width/height styles. */
+.root {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  overflow: hidden;
+  width: var(--_w);
+  height: var(--_h);
+  max-width: 100%;
+  background: var(--wc-palette-background-muted);
+}
+.row { --_w: 88px; --_h: 88px; --_icon: 24px; }
+.thumbnail { --_w: 56px; --_h: 56px; --_icon: 16px; }
+.categoryCard { --_w: 168px; --_h: 140px; --_icon: 32px; }
+.card { --_w: 288px; --_h: 240px; --_icon: 48px; }
+.wizpilotCard { --_w: 312px; --_h: 168px; --_icon: 48px; }
+.main { --_w: 672px; --_h: 504px; --_icon: 64px; }
+.img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.contain { object-fit: contain; }
+.empty { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: var(--wc-palette-icon-secondary); }
+.empty svg { width: var(--_icon); height: var(--_icon); }
+.bordered::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--wc-palette-border-hairline); pointer-events: none; }

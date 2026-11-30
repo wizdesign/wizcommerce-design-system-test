@@ -1,0 +1,19 @@
+/* WizStepperDot — Figma 53579:577402 */
+.root {
+  --_c: var(--wc-palette-success-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--wc-palette-border-strong);
+  border-radius: var(--wc-shape-radius-full);
+  background: var(--wc-palette-background-surface);
+  color: var(--wc-palette-icon-inverse);
+}
+.brand { --_c: var(--wc-palette-primary-main); }
+.active { border: 3px solid var(--_c); }
+.inner { width: 10px; height: 10px; border-radius: var(--wc-shape-radius-full); background: var(--_c); }
+.completed { border: 0; background: var(--_c); }
