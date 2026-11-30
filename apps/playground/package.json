@@ -10,7 +10,9 @@
     "shots": "node scripts/shots.mjs",
     "a11y": "node scripts/a11y.mjs",
     "predev": "node scripts/sync-figma.mjs",
-    "prebuild": "node scripts/sync-figma.mjs"
+    "prebuild": "node scripts/sync-figma.mjs",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
     "@wizdesign/ui": "workspace:*",
@@ -19,11 +21,28 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.1",
+    "@chromatic-com/storybook": "latest",
+    "@storybook/addon-a11y": "^10.6.9",
+    "@storybook/addon-docs": "^10.6.9",
+    "@storybook/addon-mcp": "^10.6.9",
+    "@storybook/addon-vitest": "^10.6.9",
+    "@storybook/react-vite": "^10.6.9",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
+    "@vitest/browser-playwright": "4.1.12",
+    "@vitest/coverage-v8": "4.1.12",
+    "msw": "^3.0.8",
+    "msw-storybook-addon": "^3.0.3",
     "playwright": "^1.49.1",
+    "storybook": "^10.6.9",
     "typescript": "^5.6.3",
-    "vite": "^5.4.11"
+    "vite": "6.4.6",
+    "vitest": "4.1.12"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
   }
 }
