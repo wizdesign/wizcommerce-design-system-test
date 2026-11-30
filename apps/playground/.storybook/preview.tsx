@@ -1,8 +1,21 @@
 import type { Preview } from '@storybook/react-vite';
 import { mswLoader } from 'msw-storybook-addon/csf3';
+import { setupWorker } from 'msw/browser';
 import '@wizdesign/ui/styles.css';
 import '../src/app.css';
 import { mswHandlers } from './msw-handlers';
+
+const worker = setupWorker();
+
+const setupMsw = async () => {
+  await worker.start({
+    quiet: true,
+    serviceWorker: {
+      url: `${import.meta.env.BASE_URL}mockServiceWorker.js`,
+    },
+  });
+  return worker;
+};
 
 const preview: Preview = {
   parameters: {
@@ -19,7 +32,7 @@ const preview: Preview = {
       test: 'todo'
     }
   },
-  loaders: [mswLoader()],
+  loaders: [mswLoader(setupMsw)],
   async beforeEach({ msw }) {
     msw.use(...mswHandlers);
   },
