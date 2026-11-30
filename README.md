@@ -18,6 +18,19 @@ pnpm dev
 
 The playground runs at http://127.0.0.1:5173 after `pnpm dev`.
 
+## Storybook
+
+Hosted docs: https://wizdesign.github.io/wizcommerce-design-system-test/
+
+To run Storybook locally:
+
+```bash
+cd apps/playground
+pnpm storybook
+```
+
+It opens at http://127.0.0.1:6006.
+
 See [BRIEF.md](BRIEF.md) for the original build brief and [REPORT.md](REPORT.md) for verification results, Figma mismatches, and open questions.
 
 ## License

@@ -14,6 +14,11 @@ const config: StorybookConfig = {
     "@storybook/addon-mcp",
     "msw-storybook-addon"
   ],
-  "framework": "@storybook/react-vite"
+  "framework": "@storybook/react-vite",
+  async viteFinal(config, { configType }) {
+    const base = process.env.STORYBOOK_BASE_PATH;
+    if (configType === 'PRODUCTION' && base) config.base = base;
+    return config;
+  }
 };
 export default config;
